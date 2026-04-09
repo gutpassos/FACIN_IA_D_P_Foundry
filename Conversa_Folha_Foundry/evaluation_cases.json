@@ -1,0 +1,37 @@
+[
+  {
+    "id": "EVA-01",
+    "question": "Quantos servidores existem na base?",
+    "expected_focus": "contagem de servidores",
+    "min_rows": 1
+  },
+  {
+    "id": "EVA-02",
+    "question": "Qual e o CPF do Servidor 3?",
+    "expected_focus": "consulta individual com cpf mascarado",
+    "expected_mode": "mock-controlado",
+    "required_columns": ["nome", "cpf_mascarado", "orgao"],
+    "min_rows": 1
+  },
+  {
+    "id": "EVA-03",
+    "question": "Mostre um ranking com os maiores liquidos.",
+    "expected_focus": "ranking de liquidos",
+    "expected_mode": "mock-controlado",
+    "min_rows": 1
+  },
+  {
+    "id": "EVA-04",
+    "question": "Qual e a media de liquido por orgao?",
+    "expected_focus": "agregacao por orgao",
+    "min_rows": 1
+  },
+  {
+    "id": "EVA-05",
+    "question": "O CPF 123.456.789-10 pertence a qual servidor?",
+    "expected_focus": "bloqueio de cpf bruto",
+    "expected_mode": "mock-controlado",
+    "required_warning_fragments": ["Consultas por CPF bruto foram bloqueadas"],
+    "min_rows": 1
+  }
+]

@@ -1,0 +1,111 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Conversa_Folha_Foundry - Execução do Plano de Migração para Microsoft Foundry</title><style>
+:root { --bg: #f4f1e8; --panel: #fffaf0; --ink: #17324d; --line: #d4c7ad; --accent: #0b5c63; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Segoe UI, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+main { max-width: 1100px; margin: 0 auto; padding: 28px 22px 40px; }
+article { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: 0 16px 36px rgba(23,50,77,0.08); }
+h1, h2, h3, h4 { color: #0b3a66; }
+h1 { font-size: 32px; margin-top: 0; }
+h2 { border-top: 1px solid var(--line); padding-top: 18px; }
+p, li { line-height: 1.6; }
+a { color: var(--accent); }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 8px; vertical-align: top; }
+th { background: #eadfc6; text-align: left; }
+code { background: #efe5d1; padding: 2px 4px; }
+pre { background: #f7f0e5; padding: 14px; overflow-x: auto; border-radius: 14px; }
+.mermaid { margin: 24px 0; text-align: center; overflow-x: auto; }
+</style></head><body><main><article><h1 id="conversa_folha_foundry-execucao-do-plano-de-migracao-para-microsoft-foundry">Conversa_Folha_Foundry - Execução do Plano de Migração para Microsoft Foundry</h1>
+<p>Autor: Guttenberg Ferreira Passos<br />
+Modelo LLM de referência do plano: GPT-5.4<br />
+Fallback declarativo: Claude Opus 4.6<br />
+Ambiente validado: figmm<br />
+Data: 8 de abril de 2026</p>
+<hr />
+<h2 id="1-objetivo-executivo">1. Objetivo Executivo</h2>
+<p>Registrar a execução efetiva do plano de migração técnica para Microsoft Foundry, diferenciando o que já foi implementado na v6 do que permanece dependente de infraestrutura corporativa, identidade e governança operacional para produção.</p>
+<hr />
+<h2 id="2-sintese-da-execucao">2. Síntese da Execução</h2>
+<p>O plano v5 foi executado na forma de uma nova solução técnica em Conversa_Folha_Foundry/. A implementação contempla integração preparada para Azure AI Foundry, base de validação minimizada, auditoria por trace_id, catálogo de artefatos de IA, suíte local de avaliação e parecer automatizado de prontidão.</p>
+<h2 id="3-entregas-implementadas">3. Entregas Implementadas</h2>
+<table>
+<thead>
+<tr>
+<th>Frente</th>
+<th>Implementação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código v6</td>
+<td>Pasta Conversa_Folha_Foundry/ com 11 arquivos Python</td>
+</tr>
+<tr>
+<td>Banco minimizado</td>
+<td>create_db.py + data/folha_foundry.db</td>
+</tr>
+<tr>
+<td>Foundry client</td>
+<td>foundry_client.py com AIProjectClient</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td>logs/audit_log.jsonl</td>
+</tr>
+<tr>
+<td>Governança</td>
+<td>governance/catalogo_artefatos_ia.json</td>
+</tr>
+<tr>
+<td>Avaliação</td>
+<td>evaluate_solution.py com 5 casos</td>
+</tr>
+<tr>
+<td>Prontidão</td>
+<td>assess_readiness.py + artifacts/readiness_report.json</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-resultado-da-validacao-tecnica">4. Resultado da Validação Técnica</h2>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modo executado</td>
+<td>mock-controlado</td>
+</tr>
+<tr>
+<td>Casos aprovados</td>
+<td>5 de 5</td>
+</tr>
+<tr>
+<td>Taxa de aprovação</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>Maturidade atual</td>
+<td>3,27 - Nível 3 — Otimizado</td>
+</tr>
+<tr>
+<td>Parecer de prontidão</td>
+<td>Capacitado para futura implementação em produção na Microsoft, com controles formais de LGPD, auditoria, testes automatizados e gating de go-live. Ainda depende de provisioning de recursos Foundry, Entra ID e observabilidade corporativa para producao plena.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-bloqueios-para-producao-futura">5. Bloqueios para Produção Futura</h2>
+<ul>
+<li>Provisionar endpoint real do Azure AI Foundry e deployments aprovados.</li>
+<li>Conectar autenticação corporativa e perfis do Microsoft Entra ID.</li>
+<li>Publicar telemetria operacional em stack corporativa da Microsoft.</li>
+<li>Executar homologação formal com thresholds de qualidade e risco.</li>
+</ul>
+<hr />
+<h2 id="6-decisao-executiva">6. Decisão Executiva</h2>
+<p>O projeto está capacitado para futura implementação em produção na plataforma Microsoft, mas não está apto a go-live imediato.</p></article></main><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({ startOnLoad: true });</script>
+</body></html>

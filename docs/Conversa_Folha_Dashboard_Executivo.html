@@ -1,0 +1,206 @@
+<!doctype html>
+        <html lang="pt-BR">
+        <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <title>Conversa_Folha_Foundry - Dashboard Executivo</title>
+        <style>
+        :root { --bg: #f4f1e8; --panel: #fffaf0; --ink: #17324d; --line: #d4c7ad; --accent: #0b5c63; --green: #27ae60; --yellow: #f39c12; --red: #e74c3c; --blue: #2980b9; --gray: #95a5a6; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--ink); }
+        .header { background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 100%); color: #fff; padding: 28px 32px; }
+        .header h1 { font-size: 28px; margin-bottom: 4px; }
+        .header .subtitle { opacity: 0.85; font-size: 14px; }
+        .header .meta { margin-top: 10px; font-size: 12px; opacity: 0.7; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+        .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .kpi-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 4px 12px rgba(23,50,77,0.06); }
+        .kpi-card .kpi-value { font-size: 36px; font-weight: 700; margin: 8px 0; }
+        .kpi-card .kpi-label { font-size: 13px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+        .kpi-card .kpi-detail { font-size: 12px; color: #999; margin-top: 4px; }
+        .kpi-green .kpi-value { color: var(--green); }
+        .kpi-yellow .kpi-value { color: var(--yellow); }
+        .kpi-red .kpi-value { color: var(--red); }
+        .kpi-blue .kpi-value { color: var(--blue); }
+        .kpi-accent .kpi-value { color: var(--accent); }
+        .section { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(23,50,77,0.06); }
+        .section h2 { font-size: 20px; color: #0b3a66; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+        th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+        th { background: #eadfc6; font-weight: 600; }
+        tr:nth-child(even) { background: rgba(212,199,173,0.1); }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #efe5d1; padding: 2px 4px; border-radius: 4px; }
+        .mermaid { margin: 20px 0; text-align: center; overflow-x: auto; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+        .quick-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 8px 24px rgba(23,50,77,0.06); }
+        .card h3 { margin: 0 0 8px; font-size: 15px; color: #0b3a66; }
+        .card p { margin: 0 0 10px; color: #5c7185; font-size: 13px; line-height: 1.45; }
+        .pill { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+        .pill.ok { background: #e8f4de; color: var(--green); }
+        .pill.warn { background: #fff1cf; color: var(--yellow); }
+        .pill.danger { background: #fde2e2; color: var(--red); }
+        .pill.info { background: #dbeafe; color: var(--blue); }
+        .bar-container { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+        .bar-label { font-size: 12px; min-width: 90px; color: #555; }
+        .bar-track { flex: 1; height: 20px; background: #e8e1d3; border-radius: 10px; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 10px; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font-size: 11px; font-weight: 600; color: #fff; }
+        @media (max-width: 900px) { .quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .quick-links { grid-template-columns: 1fr; } }
+        .footer { text-align: center; padding: 20px; font-size: 12px; color: #999; border-top: 1px solid var(--line); margin-top: 32px; }
+        </style>
+        </head>
+        <body>
+        <div class="header">
+            <h1>Conversa_Folha_Foundry — Dashboard Executivo</h1>
+            <div class="subtitle">Execução da migração para Microsoft Foundry com validação técnica v6 e governança FACIN_IA</div>
+            <div class="meta">Autor: Guttenberg Ferreira Passos &nbsp;|&nbsp; Versão: v6 &nbsp;|&nbsp; Modelo: GPT-5.4 &nbsp;|&nbsp; Ambiente: figmm &nbsp;|&nbsp; Data: 8 de abril de 2026</div>
+        </div>
+        <div class="container">
+
+        <section class="quick-links">
+            <article class="card">
+                <h3>Índice Executivo</h3>
+                <p>Ponto único de navegação documental da trilha v6.</p>
+                <a href="Conversa_Folha_Indice_Executivo.html">Abrir índice completo</a>
+                <div class="pill ok">Base documental pronta</div>
+            </article>
+            <article class="card">
+                <h3>Plano Foundry v6</h3>
+                <p>Execução do plano, entregas materializadas e bloqueios remanescentes.</p>
+                <a href="Conversa_Folha_Plano_Migracao_Foundry_v6.html">Abrir plano</a>
+                <div class="pill info">Migração executada</div>
+            </article>
+            <article class="card">
+                <h3>Avaliação de Maturidade</h3>
+                <p>FACIN_IA aplicada à v6 com evidências concretas de prontidão futura.</p>
+                <a href="Conversa_Folha_Avaliacao_Maturidade.html">Abrir avaliação</a>
+                <div class="pill warn">Nível 3 — Otimizado (3,27)</div>
+            </article>
+            <article class="card">
+                <h3>Arquitetura da Solução</h3>
+                <p>Arquitetura executada, diagramas e fluxo técnico da solução migrada.</p>
+                <a href="Conversa_Folha_Arquitetura_Solucao.html">Abrir arquitetura</a>
+                <div class="pill ok">Documentação completa</div>
+            </article>
+        </section>
+
+        <div class="kpi-row">
+            <div class="kpi-card kpi-green"><div class="kpi-label">Documentos Entregues</div><div class="kpi-value">16</div><div class="kpi-detail">15 em docs + 1 em errors</div></div>
+            <div class="kpi-card kpi-yellow"><div class="kpi-label">Índice de Maturidade</div><div class="kpi-value">3,27</div><div class="kpi-detail">Nível 3 — Otimizado</div></div>
+            <div class="kpi-card kpi-green"><div class="kpi-label">Casos Validados</div><div class="kpi-value">5/5</div><div class="kpi-detail">Suíte local concluída</div></div>
+            <div class="kpi-card kpi-blue"><div class="kpi-label">Aprovação da Suíte</div><div class="kpi-value">100.0%</div><div class="kpi-detail">Sem falhas registradas</div></div>
+            <div class="kpi-card kpi-accent"><div class="kpi-label">Servidores Distintos</div><div class="kpi-value">200</div><div class="kpi-detail">Base minimizada validada</div></div>
+            <div class="kpi-card kpi-red"><div class="kpi-label">Bloqueios de Go-Live</div><div class="kpi-value">4</div><div class="kpi-detail">Dependências corporativas remanescentes</div></div>
+        </div>
+
+        <div class="section">
+            <h2>Maturidade FACIN_IA por Dimensão</h2>
+            <div class="bar-container"><span class="bar-label">Estratégia</span><div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--yellow);">3,33</div></div></div>
+            <div class="bar-container"><span class="bar-label">Dados</span><div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--yellow);">3,33</div></div></div>
+            <div class="bar-container"><span class="bar-label">Talento</span><div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--yellow);">3,00</div></div></div>
+            <div class="bar-container"><span class="bar-label">Operação</span><div class="bar-track"><div class="bar-fill" style="width:65%;background:var(--blue);">3,25</div></div></div>
+            <div class="bar-container"><span class="bar-label">Risco</span><div class="bar-track"><div class="bar-fill" style="width:73%;background:var(--green);">3,67</div></div></div>
+            <div class="bar-container"><span class="bar-label">Impacto</span><div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--yellow);">2,67</div></div></div>
+            <p style="margin-top:14px;font-size:13px;color:#666;">Escala: 1 (Inicial) a 5 (Estabelecido) · Índice geral: <strong>3,27 — Nível 3 — Otimizado</strong> · A meta executiva permanece em 4,00.</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="section">
+                <h2>Leitura Recomendada</h2>
+                <table>
+                <thead><tr><th>#</th><th>Documento</th><th>Público</th></tr></thead>
+                <tbody>
+                <tr><td>1</td><td><a href="Conversa_Folha_Projeto.html">Projeto Consolidado</a></td><td>Gestão e técnico</td></tr>
+<tr><td>2</td><td><a href="Conversa_Folha_Indice_Executivo.html">Índice Executivo</a></td><td>Todos</td></tr>
+<tr><td>3</td><td><a href="Conversa_Folha_Manual_Usuario.html">Manual do Usuário</a></td><td>Operadores</td></tr>
+<tr><td>4</td><td><a href="Conversa_Folha_Arquitetura_Solucao.html">Arquitetura da Solução</a></td><td>Arquitetura e desenvolvimento</td></tr>
+<tr><td>5</td><td><a href="Conversa_Folha_Tecnologias.html">Tecnologias</a></td><td>Equipe técnica</td></tr>
+<tr><td>6</td><td><a href="Conversa_Folha_Integracoes.html">Integrações</a></td><td>Técnico e operações</td></tr>
+<tr><td>7</td><td><a href="Conversa_Folha_Regras_Negocio.html">Regras de Negócio</a></td><td>Negócio e conformidade</td></tr>
+<tr><td>8</td><td><a href="Conversa_Folha_Documentacao_Codigo.html">Documentação do Código</a></td><td>Desenvolvedores</td></tr>
+<tr><td>9</td><td><a href="Conversa_Folha_Plano_Migracao_Foundry_v6.html">Plano de Migração Foundry v6</a></td><td>Gestão, arquitetura e governança</td></tr>
+<tr><td>10</td><td><a href="Conversa_Folha_Plano_Executivo.html">Plano Executivo</a></td><td>Gestão</td></tr>
+<tr><td>11</td><td><a href="Conversa_Folha_Kanban_Executivo.html">Kanban Executivo</a></td><td>Gestão</td></tr>
+<tr><td>12</td><td><a href="Conversa_Folha_Backlog_Sprints.html">Backlog de Sprints</a></td><td>Gestão e PMO</td></tr>
+<tr><td>13</td><td><a href="Conversa_Folha_Backlog_Kanban.html">Backlog Kanban</a></td><td>Gestão e times</td></tr>
+<tr><td>14</td><td><a href="Conversa_Folha_Avaliacao_Maturidade.html">Avaliação de Maturidade</a></td><td>Governança</td></tr>
+<tr><td>15</td><td><a href="Conversa_Folha_Dashboard_Executivo.html">Dashboard Executivo</a></td><td>Executivo</td></tr>
+<tr><td>16</td><td><a href="../errors/Conversa_Folha_Erros_Resolvidos.html">Erros Encontrados e Pendências</a></td><td>Todos</td></tr>
+                </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>Indicadores de Prontidão Foundry</h2>
+                <table>
+                <thead><tr><th>Indicador</th><th>Nota</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr><td>Provisionamento Foundry</td><td>3,0</td><td>Parcialmente pronto</td></tr>
+<tr><td>Identidade e acesso corporativo</td><td>2,8</td><td>Dependente de Entra ID</td></tr>
+<tr><td>Observabilidade operacional</td><td>3,5</td><td>Precisa integração corporativa</td></tr>
+<tr><td>Dados minimizados e auditoria</td><td>4,0</td><td>Implementado na v6</td></tr>
+<tr><td>Validação funcional</td><td>5,0</td><td>Suíte local aprovada</td></tr>
+<tr><td>Governança e decisão formal</td><td>3,2</td><td>Apta para produção futura</td></tr>
+                </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Bloqueios para Produção Imediata</h2>
+            <table>
+            <thead><tr><th>#</th><th>Bloqueio</th></tr></thead>
+            <tbody>
+            <tr><td>1</td><td>Provisionar endpoint real do Azure AI Foundry e deployments aprovados.</td></tr>
+<tr><td>2</td><td>Conectar autenticação corporativa e perfis do Microsoft Entra ID.</td></tr>
+<tr><td>3</td><td>Publicar telemetria operacional em stack corporativa da Microsoft.</td></tr>
+<tr><td>4</td><td>Executar homologação formal com thresholds de qualidade e risco.</td></tr>
+            </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Arquitetura do Sistema</h2>
+            <div class="mermaid">
+flowchart TB
+    subgraph Apresentacao[Camada de Apresentação]
+        WEB[Interface Web - Streamlit]
+        SIDEBAR[Barra Lateral - Configuração]
+    end
+    subgraph Orquestracao[Camada de Orquestração]
+        SERVICE[assistant_service.py]
+        FOUNDRY[foundry_client.py]
+    end
+    subgraph Governanca[Camada de Governança]
+        AUDIT[audit.py]
+        CATALOGO[catalogo_artefatos_ia.json]
+    end
+    subgraph Dados[Camada de Dados]
+        ACCESS[data_access.py]
+        DB[(SQLite minimizado)]
+    end
+    WEB --> SERVICE
+    SIDEBAR --> WEB
+    SERVICE --> FOUNDRY
+    SERVICE --> ACCESS
+    SERVICE --> AUDIT
+    AUDIT --> CATALOGO
+    ACCESS --> DB
+            </div>
+        </div>
+
+        <div class="footer">
+            Conversa_Folha_Foundry — Dashboard Executivo &nbsp;|&nbsp; Template FACIN_IA &nbsp;|&nbsp; GPT-5.4 &nbsp;|&nbsp; 8 de abril de 2026<br/>
+            Gerado pelo agente FACIN_IA · <code>generate_project_docs.py</code>
+        </div>
+        </div>
+        <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+        </script>
+        </body>
+        </html>

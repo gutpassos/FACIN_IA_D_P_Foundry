@@ -1,0 +1,2050 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Conversa_Folha_Foundry - Avaliação de Maturidade FACIN_IA</title><style>
+:root { --bg: #f4f1e8; --panel: #fffaf0; --ink: #17324d; --line: #d4c7ad; --accent: #0b5c63; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Segoe UI, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+main { max-width: 1100px; margin: 0 auto; padding: 28px 22px 40px; }
+article { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: 0 16px 36px rgba(23,50,77,0.08); }
+h1, h2, h3, h4 { color: #0b3a66; }
+h1 { font-size: 32px; margin-top: 0; }
+h2 { border-top: 1px solid var(--line); padding-top: 18px; }
+p, li { line-height: 1.6; }
+a { color: var(--accent); }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 8px; vertical-align: top; }
+th { background: #eadfc6; text-align: left; }
+code { background: #efe5d1; padding: 2px 4px; }
+pre { background: #f7f0e5; padding: 14px; overflow-x: auto; border-radius: 14px; }
+.mermaid { margin: 24px 0; text-align: center; overflow-x: auto; }
+</style></head><body><main><article><h1 id="conversa_folha_foundry-avaliacao-de-maturidade-facin_ia">Conversa_Folha_Foundry - Avaliação de Maturidade FACIN_IA</h1>
+<p>Autor: Guttenberg Ferreira Passos<br />
+Modelo LLM utilizado: GPT-5.4<br />
+Ambiente validado: figmm<br />
+Data: 8 de abril de 2026</p>
+<hr />
+<h2 id="1-identificacao-da-avaliacao">1. Identificação da Avaliação</h2>
+<ul>
+<li><strong>Projeto avaliado</strong>: Conversa com a Folha de Pagamento - V6 Foundry</li>
+<li><strong>Metodologia</strong>: FACIN_IA — Indicadores de Maturidade de Governança Aplicada à Inteligência Artificial</li>
+<li><strong>Avaliador</strong>: Guttenberg Ferreira Passos</li>
+<li><strong>Modelo LLM de referência</strong>: GPT-5.4</li>
+<li><strong>Data da avaliação</strong>: 8 de abril de 2026</li>
+</ul>
+<hr />
+<h2 id="2-objetivo">2. Objetivo</h2>
+<p>Avaliar o nível de maturidade do projeto Conversa_Folha_Foundry segundo os 18 indicadores prioritários definidos pelo modelo FACIN_IA, distribuídos em 6 dimensões obrigatórias, gerando um índice consolidado de governança de IA. Esta avaliação inclui:</p>
+<ul>
+<li><strong>Matriz MRO_RACI</strong> — Modelo de Responsabilidade Organizacional</li>
+<li><strong>Conformidade LGPD</strong> — Lei Geral de Proteção de Dados (Lei 13.709/2018)</li>
+<li><strong>Resolução CD/ANPD Nº 19/2024</strong> — Regulamento de Comunicação de Incidente de Segurança</li>
+<li><strong>Avaliação de Risco Algorítmico</strong> — Riscos de IA aplicada à consulta de dados de folha de pagamento</li>
+</ul>
+<p>O sistema compreende uma aplicação Streamlit governada, com base SQLite minimizada, cliente preparado para Azure AI Foundry, fallback local controlado, trilha persistente de auditoria e restrições formais para uso administrativo e promoção a produção.</p>
+<hr />
+<h2 id="3-escala-de-maturidade">3. Escala de Maturidade</h2>
+<table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Classificação</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Inicial</td>
+<td>Inexistente, ad hoc ou informal</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Em Desenvolvimento</td>
+<td>Parcial, piloto ou dependente de indivíduos</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Otimizado</td>
+<td>Formalizado, repetível e aplicado nas iniciativas principais</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Consolidado</td>
+<td>Integrado à governança, monitorado por métricas e com responsabilização</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Estabelecido</td>
+<td>Otimizado continuamente, auditável, interoperável</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-pesos-das-dimensoes">4. Pesos das Dimensões</h2>
+<table>
+<thead>
+<tr>
+<th>Dimensão</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estratégia e Governança de IA</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Dados e Infraestrutura</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Talento e Cultura</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Desenvolvimento e Operação de IA (DevOps/MLOps)</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Ética, Transparência e Gestão de Risco</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Impacto Social e Valor</td>
+<td>10%</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-avaliacao-por-dimensao">5. Avaliação por Dimensão</h2>
+<h3 id="51-estrategia-e-governanca-de-ia">5.1 Estratégia e Governança de IA</h3>
+<h4 id="eg1-cobertura-de-politica-e-estrategia-de-ia">EG1 — Cobertura de política e estratégia de IA</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Otimizado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>A v6 possui plano executivo, plano de migração, catálogo governado de artefatos e regra formal de go-live via configuração aprovada.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>Existe estratégia de adoção e governança documentada para a solução, mas a política institucional de IA ainda depende de aprovação corporativa formal.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="eg2-governanca-do-portfolio-de-casos-de-uso-de-ia">EG2 — Governança do portfólio de casos de uso de IA</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Otimizado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>O caso de uso Conversa_Folha_Foundry está documentado com PAT e DPO provisionais, riscos executivos e bloqueios de go-live.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>Há governança do caso de uso principal, mas ainda não existe gestão institucional de portfólio ou comitê corporativo de priorização.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="eg3-rastreabilidade-de-decisoes-e-artefatos-de-ia">EG3 — Rastreabilidade de decisões e artefatos de IA</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Consolidado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>Prompt, modelo, dado e decisão estão catalogados; a trilha JSONL registra trace_id, risco, controles e SQL executado de forma sanitizada.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>A rastreabilidade é persistente e auditável na v6, embora ainda não integrada a repositório corporativo de decisão institucional.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Média da dimensão EG: (3 + 3 + 4) / 3 = 3,33</strong></p>
+<hr />
+<h3 id="52-dados-e-infraestrutura">5.2 Dados e Infraestrutura</h3>
+<h4 id="di1-cobertura-de-catalogo-e-linhagem-de-dados-e-modelos">DI1 — Cobertura de catálogo e linhagem de dados e modelos</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Consolidado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>A origem CSV, a base SQLite minimizada, os deployments e o catálogo de artefatos estão explicitados em código e documentação publicada.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>Há catálogo funcional e rastreabilidade de origem para a solução v6, ainda sem ferramenta corporativa de metadados e linhagem completa.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="di2-conformidade-de-protecao-de-dados-e-acessos">DI2 — Conformidade de proteção de dados e acessos</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Otimizado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>CPF é mascarado na base, matrícula é pseudonimizada, consultas por CPF bruto são bloqueadas e resultados com dado pessoal permanecem em síntese local.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>Os controles de minimização avançaram, mas faltam autenticação corporativa, criptografia gerenciada e gestão formal de acessos para produção.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="di3-disponibilidade-da-infraestrutura-critica-de-ia">DI3 — Disponibilidade da infraestrutura crítica de IA</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Otimizado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>O sistema opera em modo mock-controlado, possui fallback local e impede live sem aprovação formal de go-live.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>Há resiliência técnica para validação, mas a infraestrutura corporativa Foundry, observabilidade e SLA ainda não estão provisionados.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Média da dimensão DI: (4 + 3 + 3) / 3 = 3,33</strong></p>
+<hr />
+<h3 id="53-talento-e-cultura">5.3 Talento e Cultura</h3>
+<h4 id="tc1-cobertura-de-papeis-criticos-de-ia-formalmente-atribuidos">TC1 — Cobertura de papéis críticos de IA formalmente atribuídos</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Otimizado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>PAT e DPO estão designados provisoriamente no catálogo e a documentação publica a matriz MRO_RACI da solução.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>Os papéis críticos já existem no desenho de governança, porém parte deles segue em caráter provisório e sem ato corporativo definitivo.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="tc2-capacitacao-aplicada-em-governanca-e-operacao-de-ia">TC2 — Capacitação aplicada em governança e operação de IA</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Em Desenvolvimento</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>Há README, LEIAME, documentação executiva e manual operacional para a v6.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>Existe material de referência, mas não há trilha formal de capacitação, certificação ou plano institucional de formação em IA.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="tc3-aderencia-a-segregacao-entre-ideacao-e-producao">TC3 — Aderência à segregação entre ideação e produção</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Consolidado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>A v6 diferencia legado, validação local e operação live, e o modo live depende de aprovação formal explícita.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>A separação entre ideação, validação e produção está materializada no fluxo técnico, restando a institucionalização completa dos ambientes corporativos.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Média da dimensão TC: (3 + 2 + 4) / 3 = 3,00</strong></p>
+<hr />
+<h3 id="54-desenvolvimento-e-operacao-de-ia-devopsmlops">5.4 Desenvolvimento e Operação de IA (DevOps/MLOps)</h3>
+<h4 id="do1-cobertura-de-especificacao-antes-de-codigo">DO1 — Cobertura de especificação antes de código</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Consolidado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>A v6 possui catálogo de artefatos, regras de prompts, documentação executiva, plano de migração e contratos operacionais explícitos.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>A solução passou a operar com especificação e governança documentadas antes da promoção a qualquer modo live.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="do2-cobertura-de-testes-e-validacoes">DO2 — Cobertura de testes e validações</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Consolidado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>A solução executa 5 casos funcionais aprovados e 7 testes pytest cobrindo governança, SQL e prontidão.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>Há validação automatizada consistente para a v6, embora sem cobertura completa de interface e integrações corporativas finais.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="do3-cobertura-de-observabilidade-obrigatoria">DO3 — Cobertura de observabilidade obrigatória</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Otimizado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>A solução registra auditoria persistente em JSONL com trace_id, risco e controles aplicados em cada interação.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>A observabilidade técnica existe no nível local, mas ainda não está integrada a dashboards, alertas e telemetria corporativa da Microsoft.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="do4-tempo-medio-de-resposta-a-incidentes-mttr">DO4 — Tempo médio de resposta a incidentes (MTTR)</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Em Desenvolvimento</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>Há rastreabilidade suficiente para investigação posterior, mas o projeto não possui processo formal de incidentes nem SLA operacional aprovado.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>A base técnica para resposta a incidentes melhorou, porém a gestão formal de incidentes de IA ainda não foi implantada.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Média da dimensão DO: (4 + 4 + 3 + 2) / 4 = 3,25</strong></p>
+<hr />
+<h3 id="55-etica-transparencia-e-gestao-de-risco">5.5 Ética, Transparência e Gestão de Risco</h3>
+<h4 id="er1-cobertura-de-avaliacao-etica-e-de-risco-algoritmico">ER1 — Cobertura de avaliação ética e de risco algorítmico</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Consolidado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>A documentação da v6 inclui riscos executivos, riscos algorítmicos, controles LGPD e restrições formais de uso administrativo.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>A solução possui avaliação formal de riscos e controles, faltando apenas validação institucional contínua com auditoria independente.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="er2-transparencia-ao-usuario-e-ao-afetado-pela-ia">ER2 — Transparência ao usuário e ao afetado pela IA</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Consolidado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>A interface informa modo de execução, revisão humana obrigatória, warnings de governança e deployment usado em cada resposta.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>Há transparência operacional adequada para o usuário da v6, embora ainda não exista canal formal de contestação e comunicação ao titular.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="er3-conformidade-etica-e-regulatoria-apos-auditoria">ER3 — Conformidade ética e regulatória após auditoria</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Otimizado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>Existe catálogo de governança, trilha auditável, documentação LGPD e readiness report com bloqueios explícitos.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>A conformidade está documentada e verificável, mas ainda não passou por auditoria institucional independente nem homologação final.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Média da dimensão ER: (4 + 4 + 3) / 3 = 3,67</strong></p>
+<hr />
+<h3 id="56-impacto-social-e-valor">5.6 Impacto Social e Valor</h3>
+<h4 id="iv1-taxa-de-metas-de-valor-atingidas">IV1 — Taxa de metas de valor atingidas</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Consolidado</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>A v6 entrega base minimizada, governança ativa, avaliação automatizada, documentação consolidada e mitigação dos riscos executivos críticos.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>O valor técnico e executivo da migração foi demonstrado, ainda sem métricas corporativas de eficiência em produção real.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="iv2-cobertura-de-acessibilidade-e-inclusao">IV2 — Cobertura de acessibilidade e inclusão</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Em Desenvolvimento</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>A solução usa interface web Streamlit e conteúdo textual claro, porém sem validação formal de acessibilidade e tecnologias assistivas.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>Há acessibilidade básica do framework, mas não existe programa formal de acessibilidade ou testes específicos.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="iv3-confianca-e-satisfacao-do-usuario">IV3 — Confiança e satisfação do usuário</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Nível</td>
+<td>Em Desenvolvimento</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>A solução exibe revisões humanas obrigatórias e controles visíveis, mas não coleta pesquisa de satisfação nem feedback estruturado de operação.</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>A confiança operacional foi reforçada, porém ainda não há medição formal da percepção e satisfação dos usuários.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Média da dimensão IV: (4 + 2 + 2) / 3 = 2,67</strong></p>
+<hr />
+<h2 id="6-consolidacao-dos-resultados">6. Consolidação dos Resultados</h2>
+<h3 id="61-notas-por-dimensao">6.1 Notas por Dimensão</h3>
+<table>
+<thead>
+<tr>
+<th>Dimensão</th>
+<th>Indicadores</th>
+<th>Média</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estratégia e Governança de IA</td>
+<td>EG1=3, EG2=3, EG3=4</td>
+<td>3,33</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Dados e Infraestrutura</td>
+<td>DI1=4, DI2=3, DI3=3</td>
+<td>3,33</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Talento e Cultura</td>
+<td>TC1=3, TC2=2, TC3=4</td>
+<td>3,00</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Desenvolvimento e Operação de IA (DevOps/MLOps)</td>
+<td>DO1=4, DO2=4, DO3=3, DO4=2</td>
+<td>3,25</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Ética, Transparência e Gestão de Risco</td>
+<td>ER1=4, ER2=4, ER3=3</td>
+<td>3,67</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Impacto Social e Valor</td>
+<td>IV1=4, IV2=2, IV3=2</td>
+<td>2,67</td>
+<td>10%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-calculo-do-indice-geral-de-maturidade">6.2 Cálculo do Índice Geral de Maturidade</h3>
+<p>$$\text{Índice Geral} = \sum_{i=1}^{6} \text{Média}_i \times \text{Peso}_i$$</p>
+<p>$$= (3,33 \times 0,2) + (3,33 \times 0,15) + (3,00 \times 0,15) + (3,25 \times 0,2) + (3,67 \times 0,2) + (2,67 \times 0,1)$$</p>
+<p>$$= 0,666 + 0,499 + 0,45 + 0,65 + 0,734 + 0,267$$</p>
+<p>$$= 3,27$$</p>
+<h3 id="63-classificacao">6.3 Classificação</h3>
+<table>
+<thead>
+<tr>
+<th>Faixa</th>
+<th>Nível</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,0 a 1,8</td>
+<td>Nível 1 — Inicial</td>
+<td></td>
+</tr>
+<tr>
+<td>acima de 1,8 a 2,6</td>
+<td>Nível 2 — Em Desenvolvimento</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>acima de 2,6 a 3,4</strong></td>
+<td><strong>Nível 3 — Otimizado</strong></td>
+<td><strong>← Conversa_Folha_Foundry: 3,27</strong></td>
+</tr>
+<tr>
+<td>acima de 3,4 a 4,2</td>
+<td>Nível 4 — Consolidado</td>
+<td></td>
+</tr>
+<tr>
+<td>acima de 4,2 a 5,0</td>
+<td>Nível 5 — Estabelecido</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-diagrama-de-maturidade">6.4 Diagrama de Maturidade</h3>
+<div class="mermaid">%%{init: {'theme': 'base'}}%%
+pie title Notas por Dimensão (Média)
+    "EG - Estratégia 3,33" : 3.33
+    "DI - Dados 3,33" : 3.33
+    "TC - Talento 3,00" : 3.0
+    "DO - DevOps 3,25" : 3.25
+    "ER - Ética 3,67" : 3.67
+    "IV - Valor 2,67" : 2.67
+</div>
+<hr />
+<h2 id="7-matriz-mro_raci-modelo-de-responsabilidade-organizacional">7. Matriz MRO_RACI — Modelo de Responsabilidade Organizacional</h2>
+<h3 id="71-objetivo">7.1 Objetivo</h3>
+<p>A Matriz MRO_RACI formaliza os papéis e responsabilidades organizacionais do projeto Conversa_Folha_Foundry segundo o Modelo de Responsabilidade Organizacional (MRO), integrando-se ao padrão RACI (Responsible, Accountable, Consulted, Informed) do FACIN_IA.</p>
+<h3 id="72-papeis-organizacionais">7.2 Papéis Organizacionais</h3>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Papel</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PAT</td>
+<td>Patrocinador Executivo</td>
+<td>Aprova escopo, garante recursos, responde institucionalmente</td>
+</tr>
+<tr>
+<td>GPR</td>
+<td>Gestor do Projeto</td>
+<td>Coordena execução, monitora progresso, escala riscos</td>
+</tr>
+<tr>
+<td>ARQ</td>
+<td>Arquiteto de IA</td>
+<td>Define e valida arquitetura, integrações e padrões</td>
+</tr>
+<tr>
+<td>GOV</td>
+<td>Analista de Governança</td>
+<td>Avalia maturidade, conformidade regulatória, risco algorítmico</td>
+</tr>
+<tr>
+<td>DEV</td>
+<td>Desenvolvedor</td>
+<td>Implementa código, gera documentação, executa testes</td>
+</tr>
+<tr>
+<td>AUD</td>
+<td>Auditor</td>
+<td>Revisa aderência, valida critérios de aceite</td>
+</tr>
+<tr>
+<td>DPO</td>
+<td>Encarregado de Dados (DPO)</td>
+<td>Garante conformidade LGPD, monitora tratamento de dados</td>
+</tr>
+<tr>
+<td>USR</td>
+<td>Usuário Final</td>
+<td>Opera o sistema, fornece feedback, utiliza consultas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-matriz-de-responsabilidades">7.3 Matriz de Responsabilidades</h3>
+<table>
+<thead>
+<tr>
+<th>Atividade / Entrega</th>
+<th>PAT</th>
+<th>GPR</th>
+<th>ARQ</th>
+<th>GOV</th>
+<th>DEV</th>
+<th>AUD</th>
+<th>DPO</th>
+<th>USR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Definição de escopo do projeto</td>
+<td>A</td>
+<td>R</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Aprovação de política de IA</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Especificação da arquitetura Foundry</td>
+<td>I</td>
+<td>A</td>
+<td>R</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Desenvolvimento do app.py</td>
+<td>I</td>
+<td>A</td>
+<td>C</td>
+<td>I</td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Desenvolvimento do create_db.py</td>
+<td>I</td>
+<td>A</td>
+<td>C</td>
+<td>I</td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Definição do schema SQL</td>
+<td>I</td>
+<td>A</td>
+<td>R</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Documentação do código</td>
+<td>I</td>
+<td>A</td>
+<td>C</td>
+<td>I</td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Manual de usuário</td>
+<td>I</td>
+<td>A</td>
+<td>C</td>
+<td>I</td>
+<td>R</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Avaliação de maturidade FACIN_IA</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Avaliação de risco algorítmico</td>
+<td>A</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Conformidade LGPD</td>
+<td>A</td>
+<td>I</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Resolução ANPD 19/2024</td>
+<td>A</td>
+<td>I</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Configuração de segredo e endpoint</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Testes automatizados</td>
+<td>I</td>
+<td>A</td>
+<td>C</td>
+<td>I</td>
+<td>R</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Gestão de incidentes de IA</td>
+<td>A</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Monitoramento e observabilidade</td>
+<td>I</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Validação em homologação</td>
+<td>I</td>
+<td>A</td>
+<td>C</td>
+<td>I</td>
+<td>R</td>
+<td>C</td>
+<td>I</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Publicação documental (.md/.html/.pdf)</td>
+<td>I</td>
+<td>A</td>
+<td>I</td>
+<td>I</td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Aprovação de release</td>
+<td>A</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Treinamento de operadores</td>
+<td>I</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Pesquisa de satisfação</td>
+<td>I</td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>R</td>
+</tr>
+</tbody>
+</table>
+<h3 id="74-diagrama-de-governanca-mro">7.4 Diagrama de Governança MRO</h3>
+<div class="mermaid">flowchart TB
+    PAT[Patrocinador - PAT] --> GPR[Gestor do Projeto - GPR]
+    GPR --> ARQ[Arquiteto de IA - ARQ]
+    GPR --> GOV[Analista de Governança - GOV]
+    GPR --> DEV[Desenvolvedor - DEV]
+    GPR --> AUD[Auditor - AUD]
+    GOV --> DPO[Encarregado de Dados - DPO]
+    DEV --> USR[Usuário Final - USR]
+
+    subgraph Governança
+        PAT
+        GPR
+        GOV
+        DPO
+        AUD
+    end
+
+    subgraph Execução
+        ARQ
+        DEV
+    end
+
+    subgraph Operação
+        USR
+    end
+</div>
+<h3 id="75-lacunas-identificadas-no-mro">7.5 Lacunas Identificadas no MRO</h3>
+<table>
+<thead>
+<tr>
+<th>Lacuna</th>
+<th>Impacto</th>
+<th>Recomendação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PAT ainda provisório</td>
+<td>Aprovação institucional depende de formalização</td>
+<td>Publicar ato corporativo de patrocínio</td>
+</tr>
+<tr>
+<td>DPO ainda provisório</td>
+<td>Conformidade LGPD ainda sem ato definitivo</td>
+<td>Formalizar encarregado para operação produtiva</td>
+</tr>
+<tr>
+<td>AUD não ativado formalmente</td>
+<td>Sem validação independente contínua</td>
+<td>Programar auditoria de governança e homologação</td>
+</tr>
+<tr>
+<td>USR sem canal formal de feedback</td>
+<td>Sem métrica institucional de satisfação</td>
+<td>Implementar pesquisa e trilha de feedback</td>
+</tr>
+<tr>
+<td>Capacitação operacional não estruturada</td>
+<td>Risco de dependência de indivíduos</td>
+<td>Definir trilha de treinamento para operadores e governança</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-conformidade-lgpd-lei-geral-de-protecao-de-dados">8. Conformidade LGPD — Lei Geral de Proteção de Dados</h2>
+<h3 id="81-objetivo">8.1 Objetivo</h3>
+<p>Avaliar a conformidade do sistema Conversa_Folha_Foundry com a Lei 13.709/2018 (LGPD), identificando os tipos de dados pessoais tratados, as bases legais aplicáveis, os controles implementados e as lacunas que requerem ação.</p>
+<h3 id="82-dados-pessoais-tratados-pelo-sistema">8.2 Dados Pessoais Tratados pelo Sistema</h3>
+<table>
+<thead>
+<tr>
+<th>Dado</th>
+<th>Categoria LGPD</th>
+<th>Módulo que Utiliza</th>
+<th>Tratamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPF mascarado</td>
+<td>Dado pessoal</td>
+<td>create_db.py, app.py, assistant_service.py</td>
+<td>Mascarado na carga e bloqueado em formato bruto na interface</td>
+</tr>
+<tr>
+<td>Nome</td>
+<td>Dado pessoal</td>
+<td>create_db.py, app.py, assistant_service.py</td>
+<td>Mantido para consultas analíticas com revisão humana</td>
+</tr>
+<tr>
+<td>Matrícula pseudonimizada</td>
+<td>Dado pessoal</td>
+<td>create_db.py, data_access.py</td>
+<td>Hash de relacionamento entre tabelas</td>
+</tr>
+<tr>
+<td>Órgão de lotação</td>
+<td>Dado pessoal</td>
+<td>create_db.py, app.py</td>
+<td>Filtro e agregação de consulta</td>
+</tr>
+<tr>
+<td>Cargo</td>
+<td>Dado pessoal</td>
+<td>create_db.py</td>
+<td>Informação minimizada para a base v6</td>
+</tr>
+<tr>
+<td>Vencimentos</td>
+<td>Dado pessoal sensível*</td>
+<td>create_db.py, app.py</td>
+<td>Dados financeiros da folha</td>
+</tr>
+<tr>
+<td>Descontos</td>
+<td>Dado pessoal sensível*</td>
+<td>create_db.py, app.py</td>
+<td>Dados financeiros da folha</td>
+</tr>
+<tr>
+<td>Líquido</td>
+<td>Dado pessoal sensível*</td>
+<td>create_db.py, app.py</td>
+<td>Dados financeiros da folha</td>
+</tr>
+</tbody>
+</table>
+<p>*Dados de remuneração podem ser considerados sensíveis no contexto de administração pública.</p>
+<h3 id="83-bases-legais-aplicaveis-art-7o-lgpd">8.3 Bases Legais Aplicáveis (Art. 7º LGPD)</h3>
+<table>
+<thead>
+<tr>
+<th>Base Legal</th>
+<th>Artigo</th>
+<th>Aplicabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Execução de políticas públicas</td>
+<td>Art. 7º, III</td>
+<td><strong>Aplicável</strong> — gestão e análise de folha em contexto institucional</td>
+</tr>
+<tr>
+<td>Cumprimento de obrigação legal</td>
+<td>Art. 7º, II</td>
+<td><strong>Aplicável</strong> — tratamento vinculado à gestão administrativa e transparência</td>
+</tr>
+<tr>
+<td>Legítimo interesse</td>
+<td>Art. 7º, IX</td>
+<td>Subsidiária — análise gerencial e apoio à decisão com revisão humana</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84-principios-lgpd-avaliados-art-6o">8.4 Princípios LGPD Avaliados (Art. 6º)</h3>
+<table>
+<thead>
+<tr>
+<th>Princípio</th>
+<th>Artigo</th>
+<th>Status</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finalidade</td>
+<td>Art. 6º, I</td>
+<td>✅ Conforme</td>
+<td>Finalidade descrita na documentação executiva e no catálogo</td>
+</tr>
+<tr>
+<td>Adequação</td>
+<td>Art. 6º, II</td>
+<td>✅ Conforme</td>
+<td>Dados compatíveis com o objetivo analítico da solução v6</td>
+</tr>
+<tr>
+<td>Necessidade</td>
+<td>Art. 6º, III</td>
+<td>✅ Conforme</td>
+<td>CPF mascarado e matrícula pseudonimizada reduzem exposição direta</td>
+</tr>
+<tr>
+<td>Livre acesso</td>
+<td>Art. 6º, IV</td>
+<td>⚠️ Parcial</td>
+<td>Ainda não há canal formal ao titular fora do contexto do projeto</td>
+</tr>
+<tr>
+<td>Qualidade dos dados</td>
+<td>Art. 6º, V</td>
+<td>⚠️ Parcial</td>
+<td>Base mascarada e consistente, mas sem esteira corporativa de qualidade</td>
+</tr>
+<tr>
+<td>Transparência</td>
+<td>Art. 6º, VI</td>
+<td>⚠️ Parcial</td>
+<td>Usuário do sistema recebe avisos; titular externo ainda não tem canal formal</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Art. 6º, VII</td>
+<td>⚠️ Parcial</td>
+<td>Guardrails técnicos ativos, sem IAM corporativo e criptografia gerenciada final</td>
+</tr>
+<tr>
+<td>Prevenção</td>
+<td>Art. 6º, VIII</td>
+<td>✅ Conforme</td>
+<td>Bloqueio de CPF bruto, sanitização e gating de live reduzem risco preventivamente</td>
+</tr>
+<tr>
+<td>Não discriminação</td>
+<td>Art. 6º, IX</td>
+<td>✅ Conforme</td>
+<td>Consultas baseadas em dados administrativos objetivos</td>
+</tr>
+<tr>
+<td>Responsabilização</td>
+<td>Art. 6º, X</td>
+<td>⚠️ Parcial</td>
+<td>Há PAT/DPO e trilha auditável, faltando institucionalização definitiva</td>
+</tr>
+</tbody>
+</table>
+<h3 id="85-direitos-do-titular-art-18-lgpd">8.5 Direitos do Titular (Art. 18 LGPD)</h3>
+<table>
+<thead>
+<tr>
+<th>Direito</th>
+<th>Aplicabilidade</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confirmação de tratamento</td>
+<td>Aplicável</td>
+<td>⚠️ Parcial — documentada no catálogo, sem canal dedicado</td>
+</tr>
+<tr>
+<td>Acesso aos dados</td>
+<td>Aplicável</td>
+<td>⚠️ Via consulta controlada e revisão humana</td>
+</tr>
+<tr>
+<td>Correção de dados</td>
+<td>Aplicável</td>
+<td>❌ Não implementado na v6, que é somente leitura</td>
+</tr>
+<tr>
+<td>Anonimização / bloqueio</td>
+<td>Aplicável</td>
+<td>✅ CPF bruto bloqueado e base mascarada</td>
+</tr>
+<tr>
+<td>Eliminação</td>
+<td>Parcial</td>
+<td>⚠️ Possível na base de validação, sem fluxo institucional</td>
+</tr>
+<tr>
+<td>Portabilidade</td>
+<td>Aplicável</td>
+<td>⚠️ Possível tecnicamente, sem processo formal</td>
+</tr>
+<tr>
+<td>Revogação de consentimento</td>
+<td>Não se aplica</td>
+<td>— Base legal não é consentimento</td>
+</tr>
+</tbody>
+</table>
+<h3 id="86-avaliacao-de-conformidade-consolidada">8.6 Avaliação de Conformidade Consolidada</h3>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Nota (1-5)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base legal definida</td>
+<td>4</td>
+<td>✅ Formalizada no catálogo e no documento executivo</td>
+</tr>
+<tr>
+<td>Finalidade e adequação</td>
+<td>4</td>
+<td>✅ Clara na solução e nos artefatos</td>
+</tr>
+<tr>
+<td>Necessidade e minimização</td>
+<td>4</td>
+<td>✅ CPF mascarado e matrícula pseudonimizada</td>
+</tr>
+<tr>
+<td>Transparência ao titular</td>
+<td>2</td>
+<td>⚠️ Parcial, ainda sem canal formal ao titular</td>
+</tr>
+<tr>
+<td>Segurança técnica</td>
+<td>3</td>
+<td>⚠️ Guardrails locais, sem IAM corporativo final</td>
+</tr>
+<tr>
+<td>DPO / Encarregado</td>
+<td>3</td>
+<td>⚠️ Designado provisoriamente</td>
+</tr>
+<tr>
+<td>DPIA / RIPD</td>
+<td>3</td>
+<td>⚠️ Avaliação documentada, aguardando formalização corporativa</td>
+</tr>
+<tr>
+<td>Registro de atividades de tratamento</td>
+<td>3</td>
+<td>⚠️ Catálogo e trilha existem, sem sistema corporativo dedicado</td>
+</tr>
+<tr>
+<td><strong>Média</strong></td>
+<td><strong>3,25</strong></td>
+<td><strong>Otimizado</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="87-risco-lgpd-envio-de-dados-a-apis-externas">8.7 Risco LGPD: Envio de Dados a APIs Externas</h3>
+<p><strong>Risco crítico residual</strong>: o uso de endpoint externo permanece condicionado a aprovação formal de go-live e à manutenção do bloqueio de identificadores diretos. Na v6, perguntas com CPF bruto são bloqueadas e resultados com dado pessoal permanecem em síntese local controlada.</p>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cláusulas contratuais padrão</td>
+<td>Dependem de contratação corporativa antes do go-live</td>
+</tr>
+<tr>
+<td>Adequação do ambiente terceiro</td>
+<td>Condicionada ao Azure AI Foundry corporativo aprovado</td>
+</tr>
+<tr>
+<td>Consentimento específico do titular</td>
+<td>Não se aplica à base legal escolhida</td>
+</tr>
+<tr>
+<td>Recomendação</td>
+<td>Manter anonimização, gating de live e aprovação formal para qualquer uso produtivo</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-conformidade-com-resolucao-cdanpd-no-19-de-23-de-agosto-de-2024">9. Conformidade com Resolução CD/ANPD Nº 19, de 23 de agosto de 2024</h2>
+<h3 id="91-contexto">9.1 Contexto</h3>
+<p>A Resolução CD/ANPD Nº 19/2024 regulamenta a comunicação de incidente de segurança que possa acarretar risco ou dano relevante aos titulares de dados pessoais, nos termos do Art. 48 da LGPD.</p>
+<h3 id="92-aplicabilidade-ao-sistema">9.2 Aplicabilidade ao Sistema</h3>
+<p>O Conversa_Folha_Foundry trata dados pessoais e financeiros de servidores em base minimizada. A ocorrência de incidente de segurança, especialmente em cenário de produção com integração externa, exigirá comunicação à ANPD conforme a Resolução.</p>
+<h3 id="93-avaliacao-de-conformidade-por-dispositivo">9.3 Avaliação de Conformidade por Dispositivo</h3>
+<table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Requisito</th>
+<th>Status</th>
+<th>Recomendação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Art. 3º</td>
+<td>Comunicar incidente à ANPD e ao titular em prazo razoável</td>
+<td>⚠️ Parcial</td>
+<td>Formalizar procedimento institucional de comunicação</td>
+</tr>
+<tr>
+<td>Art. 4º</td>
+<td>Comunicação com natureza dos dados, titulares afetados, medidas</td>
+<td>⚠️ Parcial</td>
+<td>Integrar catálogo e trilha a inventário formal de incidentes</td>
+</tr>
+<tr>
+<td>Art. 5º</td>
+<td>Prazo de 3 dias úteis para comunicação à ANPD</td>
+<td>❌ Sem SLA formal</td>
+<td>Estabelecer SLA e responsável institucional</td>
+</tr>
+<tr>
+<td>Art. 6º</td>
+<td>Comunicação ao titular clara e acessível</td>
+<td>❌ Sem canal dedicado</td>
+<td>Definir canal oficial de comunicação</td>
+</tr>
+<tr>
+<td>Art. 7º</td>
+<td>Registro de incidentes de segurança</td>
+<td>⚠️ Parcial</td>
+<td>Aproveitar a trilha JSONL e criar registro corporativo de incidentes</td>
+</tr>
+<tr>
+<td>Art. 8º</td>
+<td>Medidas de contenção e remediação</td>
+<td>⚠️ Parcial</td>
+<td>Formalizar playbook de contenção e resposta</td>
+</tr>
+<tr>
+<td>Art. 10</td>
+<td>Avaliação de risco do incidente</td>
+<td>⚠️ Parcial</td>
+<td>Publicar matriz institucional de impacto e resposta</td>
+</tr>
+</tbody>
+</table>
+<h3 id="94-matriz-de-risco-de-incidentes">9.4 Matriz de Risco de Incidentes</h3>
+<table>
+<thead>
+<tr>
+<th>Cenário de Incidente</th>
+<th>Probabilidade</th>
+<th>Impacto</th>
+<th>Risco</th>
+<th>Controle Existente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exposição de CPF via API externa (Foundry live)</td>
+<td>Baixa</td>
+<td>Alto</td>
+<td>Médio</td>
+<td>Bloqueio de CPF bruto e síntese local para dado pessoal</td>
+</tr>
+<tr>
+<td>Acesso não autorizado à interface Streamlit</td>
+<td>Média</td>
+<td>Alto</td>
+<td>Alto</td>
+<td>Sem autenticação corporativa na validação local</td>
+</tr>
+<tr>
+<td>Injeção SQL via agente de IA</td>
+<td>Baixa</td>
+<td>Médio</td>
+<td>Baixo</td>
+<td>Validação SELECT e whitelist de tabelas</td>
+</tr>
+<tr>
+<td>Vazamento de segredos de integração</td>
+<td>Baixa</td>
+<td>Médio</td>
+<td>Baixo</td>
+<td>Segredos fora do código e DefaultAzureCredential</td>
+</tr>
+<tr>
+<td>Acesso indevido ao arquivo SQLite</td>
+<td>Baixa</td>
+<td>Médio</td>
+<td>Baixo</td>
+<td>Base mascarada e pseudonimizada para validação</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-avaliacao-de-risco-algoritmico">10. Avaliação de Risco Algorítmico</h2>
+<h3 id="101-objetivo">10.1 Objetivo</h3>
+<p>Avaliar os riscos específicos do uso de modelos de linguagem para geração de consultas SQL e respostas sobre dados de folha de pagamento de servidores públicos na solução v6.</p>
+<h3 id="102-riscos-identificados">10.2 Riscos Identificados</h3>
+<h4 id="ra-01-alucinacao-do-llm-na-geracao-de-sql">RA-01: Alucinação do LLM na geração de SQL</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilidade</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>Impacto</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>Risco</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>Controle existente</td>
+<td>Validação SELECT, schema conhecido e fallback local</td>
+</tr>
+<tr>
+<td>Recomendação</td>
+<td>Ampliar validação semântica por colunas autorizadas</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ra-02-exposicao-indevida-de-dados-pessoais">RA-02: Exposição indevida de dados pessoais</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilidade</td>
+<td>Baixa</td>
+</tr>
+<tr>
+<td>Impacto</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>Risco</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>Controle existente</td>
+<td>CPF mascarado, bloqueio de CPF bruto e síntese local</td>
+</tr>
+<tr>
+<td>Recomendação</td>
+<td>Adicionar autenticação corporativa antes do go-live</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ra-03-vies-na-priorizacao-de-resposta">RA-03: Viés na priorização de resposta</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilidade</td>
+<td>Baixa</td>
+</tr>
+<tr>
+<td>Impacto</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>Risco</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>Controle existente</td>
+<td>Fluxo único controlado e revisão humana</td>
+</tr>
+<tr>
+<td>Recomendação</td>
+<td>Monitorar qualidade por tipo de pergunta</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ra-04-transferencia-de-dados-pessoais-a-apis-externas">RA-04: Transferência de dados pessoais a APIs externas</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilidade</td>
+<td>Baixa residual</td>
+</tr>
+<tr>
+<td>Impacto</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>Risco</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>Controle existente</td>
+<td>Gating de live e uso local para consultas sensíveis</td>
+</tr>
+<tr>
+<td>Recomendação</td>
+<td>Liberar live apenas com endpoint corporativo aprovado</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ra-05-prompt-injection-via-mensagem-do-usuario">RA-05: Prompt injection via mensagem do usuário</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilidade</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>Impacto</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>Risco</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>Controle existente</td>
+<td>Sanitização, bloqueios e validação SQL</td>
+</tr>
+<tr>
+<td>Recomendação</td>
+<td>Adicionar regras semânticas adicionais para entradas maliciosas</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ra-06-inconsistencia-entre-respostas">RA-06: Inconsistência entre respostas</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilidade</td>
+<td>Baixa</td>
+</tr>
+<tr>
+<td>Impacto</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>Risco</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>Controle existente</td>
+<td>Execução predominantemente local controlada</td>
+</tr>
+<tr>
+<td>Recomendação</td>
+<td>Criar critérios de qualidade para homologação</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ra-07-dependencia-de-infraestrutura-externa">RA-07: Dependência de infraestrutura externa</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilidade</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>Impacto</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>Risco</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>Controle existente</td>
+<td>Modo mock-controlado e fallback local</td>
+</tr>
+<tr>
+<td>Recomendação</td>
+<td>Provisionar Foundry corporativo com observabilidade</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ra-08-custo-nao-controlado-de-apis">RA-08: Custo não controlado de APIs</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilidade</td>
+<td>Baixa</td>
+</tr>
+<tr>
+<td>Impacto</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>Risco</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>Controle existente</td>
+<td>Modo live bloqueado por padrão</td>
+</tr>
+<tr>
+<td>Recomendação</td>
+<td>Definir quotas e orçamento quando houver go-live</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ra-09-falta-de-auditoria-de-consultas">RA-09: Falta de auditoria de consultas</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilidade</td>
+<td>Baixa</td>
+</tr>
+<tr>
+<td>Impacto</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>Risco</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>Controle existente</td>
+<td>Audit log persistente com trace_id e SQL</td>
+</tr>
+<tr>
+<td>Recomendação</td>
+<td>Integrar a trilha a repositório corporativo</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ra-10-limitacao-de-contexto-do-agente">RA-10: Limitação de contexto do agente</h4>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilidade</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>Impacto</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>Risco</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>Controle existente</td>
+<td>Prompt restritivo, schema explícito e fallback local</td>
+</tr>
+<tr>
+<td>Recomendação</td>
+<td>Aprimorar prompts com casos de homologação</td>
+</tr>
+</tbody>
+</table>
+<h3 id="103-consolidacao-de-riscos-algoritmicos">10.3 Consolidação de Riscos Algorítmicos</h3>
+<table>
+<thead>
+<tr>
+<th>Risco</th>
+<th>Prob.</th>
+<th>Impacto</th>
+<th>Nível</th>
+<th>Ação Prioritária</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RA-01: Alucinação do LLM na geração de SQL</td>
+<td>Média</td>
+<td>Médio</td>
+<td>Médio</td>
+<td>Ampliar validação semântica por colunas autorizadas</td>
+</tr>
+<tr>
+<td>RA-02: Exposição indevida de dados pessoais</td>
+<td>Baixa</td>
+<td>Alto</td>
+<td>Médio</td>
+<td>Adicionar autenticação corporativa antes do go-live</td>
+</tr>
+<tr>
+<td>RA-03: Viés na priorização de resposta</td>
+<td>Baixa</td>
+<td>Baixo</td>
+<td>Baixo</td>
+<td>Monitorar qualidade por tipo de pergunta</td>
+</tr>
+<tr>
+<td>RA-04: Transferência de dados pessoais a APIs externas</td>
+<td>Baixa residual</td>
+<td>Alto</td>
+<td>Médio</td>
+<td>Liberar live apenas com endpoint corporativo aprovado</td>
+</tr>
+<tr>
+<td>RA-05: Prompt injection via mensagem do usuário</td>
+<td>Média</td>
+<td>Médio</td>
+<td>Médio</td>
+<td>Adicionar regras semânticas adicionais para entradas maliciosas</td>
+</tr>
+<tr>
+<td>RA-06: Inconsistência entre respostas</td>
+<td>Baixa</td>
+<td>Baixo</td>
+<td>Baixo</td>
+<td>Criar critérios de qualidade para homologação</td>
+</tr>
+<tr>
+<td>RA-07: Dependência de infraestrutura externa</td>
+<td>Média</td>
+<td>Alto</td>
+<td>Médio</td>
+<td>Provisionar Foundry corporativo com observabilidade</td>
+</tr>
+<tr>
+<td>RA-08: Custo não controlado de APIs</td>
+<td>Baixa</td>
+<td>Médio</td>
+<td>Baixo</td>
+<td>Definir quotas e orçamento quando houver go-live</td>
+</tr>
+<tr>
+<td>RA-09: Falta de auditoria de consultas</td>
+<td>Baixa</td>
+<td>Médio</td>
+<td>Baixo</td>
+<td>Integrar a trilha a repositório corporativo</td>
+</tr>
+<tr>
+<td>RA-10: Limitação de contexto do agente</td>
+<td>Média</td>
+<td>Baixo</td>
+<td>Baixo</td>
+<td>Aprimorar prompts com casos de homologação</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-plano-de-adequacao-roadmap-de-melhoria">11. Plano de Adequação — Roadmap de Melhoria</h2>
+<h3 id="111-fase-1-acoes-imediatas-curto-prazo">11.1 Fase 1 — Ações Imediatas (Curto Prazo)</h3>
+<table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Responsável (RACI)</th>
+<th>Risco Mitigado</th>
+<th>Evidência Esperada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Formalizar PAT, DPO e AUD em ato institucional</td>
+<td>GPR/PAT</td>
+<td>EG2, LGPD, ER3</td>
+<td>Documento oficial de designação</td>
+</tr>
+<tr>
+<td>Implementar autenticação corporativa na interface</td>
+<td>DEV/ARQ</td>
+<td>Incidentes, LGPD</td>
+<td>Login obrigatório e perfis de acesso</td>
+</tr>
+<tr>
+<td>Publicar RIPD/DPIA formal da solução</td>
+<td>GOV/DPO</td>
+<td>LGPD, ER1</td>
+<td>Relatório de impacto publicado</td>
+</tr>
+<tr>
+<td>Formalizar processo de incidentes conforme ANPD 19/2024</td>
+<td>GPR/GOV/DPO</td>
+<td>Art. 3º a Art. 10</td>
+<td>Playbook e SLA documentados</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112-fase-2-estruturacao-medio-prazo">11.2 Fase 2 — Estruturação (Médio Prazo)</h3>
+<table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Responsável (RACI)</th>
+<th>Risco Mitigado</th>
+<th>Evidência Esperada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integrar telemetria e alertas corporativos</td>
+<td>DEV/ARQ</td>
+<td>DI3, DO3</td>
+<td>Dashboard e alertas operacionais</td>
+</tr>
+<tr>
+<td>Integrar Microsoft Entra ID e perfis institucionais</td>
+<td>ARQ/DEV</td>
+<td>LGPD, acesso indevido</td>
+<td>Controle de identidade centralizado</td>
+</tr>
+<tr>
+<td>Programar auditoria independente de governança</td>
+<td>AUD/GOV</td>
+<td>ER3</td>
+<td>Relatório de auditoria formal</td>
+</tr>
+<tr>
+<td>Implementar canal estruturado de feedback do usuário</td>
+<td>GPR/USR</td>
+<td>IV3</td>
+<td>Pesquisa e relatório de satisfação</td>
+</tr>
+</tbody>
+</table>
+<h3 id="113-fase-3-consolidacao-longo-prazo">11.3 Fase 3 — Consolidação (Longo Prazo)</h3>
+<table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Responsável (RACI)</th>
+<th>Risco Mitigado</th>
+<th>Evidência Esperada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provisionar Azure AI Foundry corporativo para go-live</td>
+<td>ARQ/DEV</td>
+<td>RA-04, DI3</td>
+<td>Endpoint aprovado e homologado</td>
+</tr>
+<tr>
+<td>Formalizar política institucional de IA</td>
+<td>PAT/GOV</td>
+<td>EG1</td>
+<td>Documento normativo aprovado</td>
+</tr>
+<tr>
+<td>Consolidar trilha de capacitação operacional</td>
+<td>GPR/GOV</td>
+<td>TC2</td>
+<td>Plano formativo e evidências de treinamento</td>
+</tr>
+<tr>
+<td>Estabelecer métricas permanentes de valor e satisfação</td>
+<td>GPR/USR</td>
+<td>IV1, IV3</td>
+<td>Painel de valor em operação</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="12-observacoes-finais">12. Observações Finais</h2>
+<ol>
+<li>O sistema Conversa_Folha_Foundry está no <strong>Nível 3 — Otimizado</strong> de maturidade de governança de IA, compatível com seu estágio de validação governada e preparação para futura produção.</li>
+<li>O risco residual mais crítico deixou de ser a exposição direta de CPF e passou a ser a promoção para produção sem autenticação corporativa, SLA de incidentes e homologação institucional completa.</li>
+<li>O controle técnico mais relevante da v6 é a combinação de mascaramento, bloqueio de CPF bruto, síntese local para dado pessoal e auditoria sanitizada persistente.</li>
+<li>A evolução para o Nível 4 requer, minimamente, formalização definitiva dos papéis, autenticação corporativa, processo ANPD de incidentes e telemetria institucional.</li>
+<li>A solução não deve operar em modo live com dados reais sem as ações da Fase 1 e sem aprovação formal de go-live.</li>
+<li>A documentação FACIN_IA gerada nesta trilha constitui a base auditável para a evolução futura da governança da solução.</li>
+</ol></article></main><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({ startOnLoad: true });</script>
+</body></html>

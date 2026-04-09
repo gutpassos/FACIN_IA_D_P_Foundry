@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>FACIN_IA_D_P_Foundry - Dashboard Executivo</title>
+<style>
+:root { --bg: #f4f1e8; --panel: #fffaf0; --ink: #17324d; --line: #d4c7ad; --accent: #0b5c63; --green: #2e7d32; --yellow: #c17a00; --red: #b3261e; --blue: #1b5e8f; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--ink); }
+.header { background: linear-gradient(135deg, #17324d 0%, #0b5c63 100%); color: #fff; padding: 28px 32px; }
+.header h1 { font-size: 28px; margin-bottom: 4px; }
+.header .subtitle { opacity: 0.88; font-size: 14px; }
+.header .meta { margin-top: 10px; font-size: 12px; opacity: 0.78; }
+.container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+.quick-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+.card, .section, .kpi-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 24px rgba(23,50,77,0.06); }
+.card { padding: 18px; }
+.card h3 { margin-bottom: 8px; font-size: 15px; color: #0b3a66; }
+.card p { margin-bottom: 10px; font-size: 13px; color: #5c7185; line-height: 1.45; }
+.pill { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.ok { background: #e6f4e8; color: var(--green); }
+.warn { background: #fff2d8; color: var(--yellow); }
+.danger { background: #fde7e6; color: var(--red); }
+.info { background: #dfeffc; color: var(--blue); }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.kpi-card { padding: 20px; text-align: center; }
+.kpi-value { font-size: 34px; font-weight: 700; margin: 8px 0; }
+.kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #666; }
+.kpi-detail { font-size: 12px; color: #888; }
+.section { padding: 24px; margin-bottom: 24px; }
+.section h2 { font-size: 20px; color: #0b3a66; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #eadfc6; }
+tr:nth-child(even) { background: rgba(212,199,173,0.10); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.bar-container { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.bar-label { font-size: 12px; min-width: 95px; color: #555; }
+.bar-track { flex: 1; height: 20px; background: #e8e1d3; border-radius: 10px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 10px; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font-size: 11px; font-weight: 600; color: #fff; }
+.footer { text-align: center; padding: 20px; font-size: 12px; color: #777; border-top: 1px solid var(--line); margin-top: 32px; }
+@media (max-width: 900px) { .quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-2 { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .quick-links { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>FACIN_IA_D_P_Foundry — Dashboard Executivo</h1>
+    <div class="subtitle">Documentação e avaliação FACIN_IA do sistema Conversa com a Folha de Pagamento — V4</div>
+    <div class="meta">Autor: Guttenberg Ferreira Passos | Versão: v5 | Modelo: GPT-5.4 | Ambiente: figmm | Data: 8 de abril de 2026</div>
+</div>
+<div class="container">
+
+<section class="quick-links">
+    <article class="card">
+        <h3>Índice Executivo</h3>
+        <p>Ponto central de navegação para a documentação gerada.</p>
+        <a href="Conversa_Folha_Indice_Executivo.html">Abrir índice completo</a>
+        <div class="pill ok">Navegação pronta</div>
+    </article>
+    <article class="card">
+        <h3>Avaliação de Maturidade</h3>
+        <p>Diagnóstico FACIN_IA com foco em evidências, risco e controles.</p>
+        <a href="Conversa_Folha_Avaliacao_Maturidade.html">Abrir avaliação</a>
+        <div class="pill warn">1,46 — Nível 1 — Inicial</div>
+    </article>
+    <article class="card">
+        <h3>Plano Foundry v5</h3>
+        <p>Ondas de migração, arquitetura-alvo, backlog e controles formais.</p>
+        <a href="Conversa_Folha_Plano_Migracao_Foundry_v5.html">Abrir plano</a>
+        <div class="pill info">Meta 3,75</div>
+    </article>
+    <article class="card">
+        <h3>Erros e Lacunas</h3>
+        <p>Registro dos principais achados preservando o código original.</p>
+        <a href="../errors/Conversa_Folha_Erros_Resolvidos.html">Abrir registro de erros</a>
+        <div class="pill danger">8 achados documentados</div>
+    </article>
+</section>
+
+<div class="kpi-row">
+    <div class="kpi-card"><div class="kpi-label">Markdowns Publicados</div><div class="kpi-value" style="color:var(--green);">16</div><div class="kpi-detail">15 docs + 1 registro em errors</div></div>
+    <div class="kpi-card"><div class="kpi-label">HTMLs Publicados</div><div class="kpi-value" style="color:var(--blue);">17</div><div class="kpi-detail">16 convertidos + 1 dashboard</div></div>
+    <div class="kpi-card"><div class="kpi-label">PDFs Publicados</div><div class="kpi-value" style="color:var(--green);">16</div><div class="kpi-detail">Publicação institucional completa</div></div>
+    <div class="kpi-card"><div class="kpi-label">Maturidade FACIN_IA</div><div class="kpi-value" style="color:var(--yellow);">1,46</div><div class="kpi-detail">Nível 1 — Inicial</div></div>
+    <div class="kpi-card"><div class="kpi-label">Meta Pós-Migração</div><div class="kpi-value" style="color:var(--blue);">3,75</div><div class="kpi-detail">Nível 4 — Consolidado</div></div>
+    <div class="kpi-card"><div class="kpi-label">Servidores Distintos</div><div class="kpi-value" style="color:var(--accent);">200</div><div class="kpi-detail">Base de exemplo analisada</div></div>
+    <div class="kpi-card"><div class="kpi-label">Dependências Python</div><div class="kpi-value" style="color:var(--accent);">91</div><div class="kpi-detail">requirements.txt</div></div>
+</div>
+
+<div class="section">
+    <h2>Maturidade por Dimensão</h2>
+    <div class="bar-container"><span class="bar-label">Estratégia</span><div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--yellow);">1,67</div></div></div>
+    <div class="bar-container"><span class="bar-label">Dados</span><div class="bar-track"><div class="bar-fill" style="width:27%;background:var(--red);">1,33</div></div></div>
+    <div class="bar-container"><span class="bar-label">Talento</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--red);">1,00</div></div></div>
+    <div class="bar-container"><span class="bar-label">Operação</span><div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--yellow);">1,67</div></div></div>
+    <div class="bar-container"><span class="bar-label">Risco</span><div class="bar-track"><div class="bar-fill" style="width:27%;background:var(--red);">1,33</div></div></div>
+    <div class="bar-container"><span class="bar-label">Impacto</span><div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--yellow);">1,67</div></div></div>
+    <p style="margin-top:14px;font-size:13px;color:#666;">Estágio predominante: validação assistida. Não há evidência suficiente para classificar o sistema como produção governada.</p>
+</div>
+
+<div class="grid-2">
+    <div class="section">
+        <h2>Leitura Recomendada</h2>
+        <table>
+            <thead><tr><th>#</th><th>Documento</th><th>Uso principal</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td><a href="Conversa_Folha_Projeto.html">Projeto Consolidado</a></td><td>Escopo e restrições</td></tr>
+                <tr><td>2</td><td><a href="Conversa_Folha_Plano_Migracao_Foundry_v5.html">Plano Foundry v5</a></td><td>Ondas, metas e arquitetura-alvo</td></tr>
+                <tr><td>3</td><td><a href="Conversa_Folha_Arquitetura_Solucao.html">Arquitetura da Solução</a></td><td>Fluxo técnico</td></tr>
+                <tr><td>4</td><td><a href="Conversa_Folha_Documentacao_Codigo.html">Documentação do Código</a></td><td>Inventário dos fontes</td></tr>
+                <tr><td>5</td><td><a href="Conversa_Folha_Avaliacao_Maturidade.html">Avaliação de Maturidade</a></td><td>Riscos e controles</td></tr>
+                <tr><td>6</td><td><a href="Conversa_Folha_Plano_Executivo.html">Plano Executivo</a></td><td>Prioridades e marcos</td></tr>
+                <tr><td>7</td><td><a href="../errors/Conversa_Folha_Erros_Resolvidos.html">Erros e Lacunas</a></td><td>Registro de desvios</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="section">
+        <h2>Riscos Prioritários</h2>
+        <table>
+            <thead><tr><th>ID</th><th>Risco</th><th>Nível</th></tr></thead>
+            <tbody>
+                <tr><td>RA-01</td><td>Envio de dados pessoais a APIs externas</td><td>Alto</td></tr>
+                <tr><td>RA-02</td><td>SQL semanticamente incorreto gerado por LLM</td><td>Alto</td></tr>
+                <tr><td>RA-03</td><td>Ausência de autenticação na interface</td><td>Alto</td></tr>
+                <tr><td>RA-04</td><td>Falta de trilha persistente de auditoria</td><td>Médio</td></tr>
+                <tr><td>RA-05</td><td>Uso indevido da IA como base decisória</td><td>Médio</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Links Principais</h2>
+    <table>
+        <thead><tr><th>Documento</th><th>HTML</th><th>PDF</th></tr></thead>
+        <tbody>
+            <tr><td>Projeto Consolidado</td><td><a href="Conversa_Folha_Projeto.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Projeto.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Manual do Usuário</td><td><a href="Conversa_Folha_Manual_Usuario.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Manual_Usuario.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Arquitetura da Solução</td><td><a href="Conversa_Folha_Arquitetura_Solucao.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Arquitetura_Solucao.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Tecnologias</td><td><a href="Conversa_Folha_Tecnologias.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Tecnologias.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Integrações</td><td><a href="Conversa_Folha_Integracoes.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Integracoes.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Regras de Negócio</td><td><a href="Conversa_Folha_Regras_Negocio.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Regras_Negocio.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Documentação do Código</td><td><a href="Conversa_Folha_Documentacao_Codigo.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Documentacao_Codigo.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Plano Foundry v5</td><td><a href="Conversa_Folha_Plano_Migracao_Foundry_v5.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Plano_Migracao_Foundry_v5.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Plano Executivo</td><td><a href="Conversa_Folha_Plano_Executivo.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Plano_Executivo.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Kanban Executivo</td><td><a href="Conversa_Folha_Kanban_Executivo.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Kanban_Executivo.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Backlog de Sprints</td><td><a href="Conversa_Folha_Backlog_Sprints.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Backlog_Sprints.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Backlog Kanban</td><td><a href="Conversa_Folha_Backlog_Kanban.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Backlog_Kanban.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Avaliação de Maturidade</td><td><a href="Conversa_Folha_Avaliacao_Maturidade.html">Abrir HTML</a></td><td><a href="Conversa_Folha_Avaliacao_Maturidade.pdf">Abrir PDF</a></td></tr>
+            <tr><td>Erros Encontrados</td><td><a href="../errors/Conversa_Folha_Erros_Resolvidos.html">Abrir HTML</a></td><td><a href="../errors/Conversa_Folha_Erros_Resolvidos.pdf">Abrir PDF</a></td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="footer">FACIN_IA_D_P_Foundry | Template FACIN_IA adaptado para IDE Foundry | GPT-5.4 | 8 de abril de 2026</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "facin-ia-marketplace",
+  "metadata": {
+    "description": "Marketplace do FACIN_IA para distribuicao de plugin de governanca de IA.",
+    "version": "1.0.0",
+    "pluginRoot": "./plugins"
+  },
+  "owner": {
+    "name": "Guttenberg Ferreira Passos"
+  },
+  "plugins": [
+    {
+      "name": "facin-ia",
+      "source": "facin-ia",
+      "description": "Plugin do metodo FACIN_IA com agente, skill e comando de diagnostico.",
+      "version": "1.0.0"
+    }
+  ]
+}

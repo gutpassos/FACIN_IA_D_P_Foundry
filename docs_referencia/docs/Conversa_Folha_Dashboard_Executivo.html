@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Conversa_Folha_doc - Dashboard Executivo</title>
+<style>
+:root { --bg: #f4f1e8; --panel: #fffaf0; --ink: #17324d; --line: #d4c7ad; --accent: #0b5c63; --green: #27ae60; --yellow: #f39c12; --red: #e74c3c; --blue: #2980b9; --gray: #95a5a6; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--ink); }
+.header { background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 100%); color: #fff; padding: 28px 32px; }
+.header h1 { font-size: 28px; margin-bottom: 4px; }
+.header .subtitle { opacity: 0.85; font-size: 14px; }
+.header .meta { margin-top: 10px; font-size: 12px; opacity: 0.7; }
+.container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.kpi-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 4px 12px rgba(23,50,77,0.06); }
+.kpi-card .kpi-value { font-size: 36px; font-weight: 700; margin: 8px 0; }
+.kpi-card .kpi-label { font-size: 13px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi-card .kpi-detail { font-size: 12px; color: #999; margin-top: 4px; }
+.kpi-green .kpi-value { color: var(--green); }
+.kpi-yellow .kpi-value { color: var(--yellow); }
+.kpi-red .kpi-value { color: var(--red); }
+.kpi-blue .kpi-value { color: var(--blue); }
+.kpi-accent .kpi-value { color: var(--accent); }
+.section { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(23,50,77,0.06); }
+.section h2 { font-size: 20px; color: #0b3a66; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #eadfc6; font-weight: 600; }
+tr:nth-child(even) { background: rgba(212,199,173,0.1); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: #efe5d1; padding: 2px 4px; border-radius: 4px; }
+.mermaid { margin: 20px 0; text-align: center; overflow-x: auto; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+.quick-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 8px 24px rgba(23,50,77,0.06); }
+.card h3 { margin: 0 0 8px; font-size: 15px; color: #0b3a66; }
+.card p { margin: 0 0 10px; color: #5c7185; font-size: 13px; line-height: 1.45; }
+.pill { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill.ok { background: #e8f4de; color: var(--green); }
+.pill.warn { background: #fff1cf; color: var(--yellow); }
+.pill.danger { background: #fde2e2; color: var(--red); }
+.pill.info { background: #dbeafe; color: var(--blue); }
+.bar-container { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.bar-label { font-size: 12px; min-width: 90px; color: #555; }
+.bar-track { flex: 1; height: 20px; background: #e8e1d3; border-radius: 10px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 10px; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font-size: 11px; font-weight: 600; color: #fff; }
+@media (max-width: 900px) { .quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .quick-links { grid-template-columns: 1fr; } }
+.footer { text-align: center; padding: 20px; font-size: 12px; color: #999; border-top: 1px solid var(--line); margin-top: 32px; }
+.risk-critical { background: var(--red); color: #fff; padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+.risk-high { background: #e67e22; color: #fff; padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+.risk-medium { background: var(--yellow); color: #fff; padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+.risk-low { background: var(--green); color: #fff; padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>Conversa_Folha_doc — Dashboard Executivo</h1>
+    <div class="subtitle">Sistema Multiagente de Consulta à Folha de Pagamento — V4</div>
+    <div class="meta">Autor: Guttenberg Ferreira Passos &nbsp;|&nbsp; Modelo: Claude Opus 4.6 &nbsp;|&nbsp; Ambiente: figmm &nbsp;|&nbsp; Data: 29 de março de 2026</div>
+</div>
+<div class="container">
+
+<!-- Quick Links -->
+<section class="quick-links">
+    <article class="card">
+        <h3>Índice Executivo</h3>
+        <p>Ponto único de navegação documental do projeto.</p>
+        <a href="Conversa_Folha_Indice_Executivo.html">Abrir índice completo</a>
+        <div class="pill ok">Base documental pronta</div>
+    </article>
+    <article class="card">
+        <h3>Avaliação de Maturidade</h3>
+        <p>FACIN_IA com MRO_RACI, LGPD, ANPD e risco algorítmico.</p>
+        <a href="Conversa_Folha_Avaliacao_Maturidade.html">Abrir avaliação v1</a> · <a href="../governanca/Reavaliacao_Maturidade_v2.md">Reavaliação v2</a>
+        <div class="pill ok">Nível 3 — Otimizado (3,00)</div>
+    </article>
+    <article class="card">
+        <h3>Arquitetura da Solução</h3>
+        <p>5 camadas, grafo LangGraph, diagramas Mermaid.</p>
+        <a href="Conversa_Folha_Arquitetura_Solucao.html">Abrir arquitetura</a>
+        <div class="pill ok">Documentação completa</div>
+    </article>
+    <article class="card">
+        <h3>Plano Executivo</h3>
+        <p>RACI, cronograma, marcos, riscos e indicadores.</p>
+        <a href="Conversa_Folha_Plano_Executivo.html">Abrir plano</a>
+        <div class="pill ok">Documentação completa</div>
+    </article>
+</section>
+
+<!-- KPIs -->
+<div class="kpi-row">
+    <div class="kpi-card kpi-green">
+        <div class="kpi-label">Documentos Entregues</div>
+        <div class="kpi-value">15</div>
+        <div class="kpi-detail">docs/ — 15 de 15</div>
+    </div>
+    <div class="kpi-card kpi-green">
+        <div class="kpi-label">Índice de Maturidade</div>
+        <div class="kpi-value">3,00</div>
+        <div class="kpi-detail">Nível 3 — Otimizado ✅</div>
+    </div>
+    <div class="kpi-card kpi-green">
+        <div class="kpi-label">Artefatos de Governança</div>
+        <div class="kpi-value">16</div>
+        <div class="kpi-detail">governanca/ — 27 ações executadas</div>
+    </div>
+    <div class="kpi-card kpi-green">
+        <div class="kpi-label">Testes Automatizados</div>
+        <div class="kpi-value">30</div>
+        <div class="kpi-detail">30 passando — 0 falhas</div>
+    </div>
+    <div class="kpi-card kpi-blue">
+        <div class="kpi-label">Regras de Negócio</div>
+        <div class="kpi-value">29</div>
+        <div class="kpi-detail">Formalizadas</div>
+    </div>
+    <div class="kpi-card kpi-green">
+        <div class="kpi-label">Riscos Mitigados</div>
+        <div class="kpi-value">10/10</div>
+        <div class="kpi-detail">0 crítico · 0 alto</div>
+    </div>
+</div>
+
+<!-- Maturidade por Dimensão -->
+<div class="section">
+    <h2>Maturidade FACIN_IA por Dimensão</h2>
+    <div class="bar-container">
+        <span class="bar-label">EG — Estratégia</span>
+        <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--green);">3,00</div></div>
+    </div>
+    <div class="bar-container">
+        <span class="bar-label">DI — Dados</span>
+        <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--green);">3,00</div></div>
+    </div>
+    <div class="bar-container">
+        <span class="bar-label">TC — Talento</span>
+        <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--green);">3,00</div></div>
+    </div>
+    <div class="bar-container">
+        <span class="bar-label">DO — DevOps</span>
+        <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--green);">3,00</div></div>
+    </div>
+    <div class="bar-container">
+        <span class="bar-label">ER — Ética</span>
+        <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--green);">3,00</div></div>
+    </div>
+    <div class="bar-container">
+        <span class="bar-label">IV — Valor</span>
+        <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--green);">3,00</div></div>
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:#666;">Escala: 1 (Inicial) a 5 (Estabelecido) · Índice geral: <strong>3,00 — Nível 3 (Otimizado)</strong> · Anterior: 1,32 (Nível 1)</p>
+</div>
+
+<div class="grid-2">
+
+<!-- Leitura Recomendada -->
+<div class="section">
+    <h2>Leitura Recomendada</h2>
+    <table>
+    <thead><tr><th>#</th><th>Documento</th><th>Público</th></tr></thead>
+    <tbody>
+    <tr><td>1</td><td><a href="Conversa_Folha_Projeto.html">Projeto Consolidado</a></td><td>Gestão e técnico</td></tr>
+    <tr><td>2</td><td><a href="Conversa_Folha_Manual_Usuario.html">Manual de Usuário</a></td><td>Operadores</td></tr>
+    <tr><td>3</td><td><a href="Conversa_Folha_Arquitetura_Solucao.html">Arquitetura da Solução</a></td><td>Arquitetos e devs</td></tr>
+    <tr><td>4</td><td><a href="Conversa_Folha_Tecnologias.html">Tecnologias</a></td><td>Equipe técnica</td></tr>
+    <tr><td>5</td><td><a href="Conversa_Folha_Integracoes.html">Integrações</a></td><td>Técnico e operações</td></tr>
+    <tr><td>6</td><td><a href="Conversa_Folha_Regras_Negocio.html">Regras de Negócio</a></td><td>Negócio e conformidade</td></tr>
+    <tr><td>7</td><td><a href="Conversa_Folha_Documentacao_Codigo.html">Documentação do Código</a></td><td>Desenvolvedores</td></tr>
+    <tr><td>8</td><td><a href="Conversa_Folha_Plano_Executivo.html">Plano Executivo</a></td><td>Gestão</td></tr>
+    <tr><td>9</td><td><a href="Conversa_Folha_Kanban_Executivo.html">Kanban Executivo</a></td><td>Gestão</td></tr>
+    <tr><td>10</td><td><a href="Conversa_Folha_Backlog_Sprints.html">Backlog de Sprints</a></td><td>Gestão</td></tr>
+    <tr><td>11</td><td><a href="Conversa_Folha_Backlog_Kanban.html">Backlog Kanban</a></td><td>Gestão</td></tr>
+    <tr><td>12</td><td><a href="Conversa_Folha_Avaliacao_Maturidade.html">Avaliação de Maturidade</a></td><td>Governança</td></tr>
+    <tr><td>13</td><td><a href="Conversa_Folha_Plano_Acao_Nivel3.html">Plano de Ação Nível 3</a></td><td>Governança e gestão</td></tr>
+    <tr><td>14</td><td><a href="../erros/Conversa_Folha_Erros_Resolvidos.html">Erros Resolvidos</a></td><td>Todos</td></tr>
+    </tbody>
+    </table>
+</div>
+
+<!-- Avaliação por Indicador -->
+<div class="section">
+    <h2>Indicadores FACIN_IA</h2>
+    <table>
+    <thead><tr><th>Indicador</th><th>Nota</th><th>Nível</th></tr></thead>
+    <tbody>
+    <tr><td>EG1 — Política e estratégia de IA</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>EG2 — Portfólio de casos de uso</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>EG3 — Rastreabilidade de decisões</td><td>2 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>DI1 — Catálogo e linhagem</td><td>2 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>DI2 — Proteção de dados</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>DI3 — Disponibilidade infra</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>TC1 — Papéis críticos</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>TC2 — Capacitação</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>TC3 — Segregação ideação/produção</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>DO1 — Especificação antes de código</td><td>2 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>DO2 — Testes e validações</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>DO3 — Observabilidade</td><td>2 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>DO4 — MTTR</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>ER1 — Risco algorítmico</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>ER2 — Transparência</td><td>2 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>ER3 — Conformidade regulatória</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>IV1 — Metas de valor</td><td>2 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>IV2 — Acessibilidade</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    <tr><td>IV3 — Satisfação do usuário</td><td>1 → <strong>3</strong></td><td>Otimizado</td></tr>
+    </tbody>
+    </table>
+</div>
+
+</div>
+
+<!-- Riscos Algorítmicos -->
+<div class="section">
+    <h2>Riscos Algorítmicos — Top 5</h2>
+    <table>
+    <thead><tr><th>ID</th><th>Risco</th><th>Prob.</th><th>Impacto</th><th>Nível</th><th>Ação Prioritária</th></tr></thead>
+    <tbody>
+    <tr>
+        <td>RA-04</td>
+        <td>Transferência de dados pessoais a APIs externas (Groq/OpenAI)</td>
+        <td>Muito baixa</td>
+        <td>Crítico</td>
+        <td><span class="risk-low">Mitigado</span></td>
+        <td>✅ Anonimização pré-envio (A-02) + RIPD publicado (A-13)</td>
+    </tr>
+    <tr>
+        <td>RA-02</td>
+        <td>Exposição indevida de dados pessoais (CPF, remuneração)</td>
+        <td>Muito baixa</td>
+        <td>Alto</td>
+        <td><span class="risk-low">Mitigado</span></td>
+        <td>✅ Mascaramento CPF (A-01) — formato ***.XXX.XXX-**</td>
+    </tr>
+    <tr>
+        <td>RA-01</td>
+        <td>Alucinação do LLM na geração de SQL</td>
+        <td>Baixa</td>
+        <td>Alto</td>
+        <td><span class="risk-low">Mitigado</span></td>
+        <td>✅ Validação de schema + whitelist de tabelas/colunas (A-06)</td>
+    </tr>
+    <tr>
+        <td>RA-05</td>
+        <td>Prompt injection via mensagem do usuário</td>
+        <td>Baixa</td>
+        <td>Médio</td>
+        <td><span class="risk-low">Mitigado</span></td>
+        <td>✅ Validação de schema bloqueia comandos perigosos (A-06)</td>
+    </tr>
+    <tr>
+        <td>RA-09</td>
+        <td>Falta de auditoria persistente de consultas SQL</td>
+        <td>Muito baixa</td>
+        <td>Médio</td>
+        <td><span class="risk-low">Mitigado</span></td>
+        <td>✅ Logging persistente com rotação 30 dias (A-03)</td>
+    </tr>
+    </tbody>
+    </table>
+</div>
+
+<div class="grid-2">
+
+<!-- Conformidade LGPD -->
+<div class="section">
+    <h2>Conformidade LGPD — Resumo</h2>
+    <table>
+    <thead><tr><th>Aspecto</th><th>Nota</th><th>Status</th></tr></thead>
+    <tbody>
+    <tr><td>Base legal definida</td><td>3</td><td>✅ LGPD Art. 7º, II e III — documentada no RIPD</td></tr>
+    <tr><td>Finalidade e adequação</td><td>3</td><td>✅ Formalizada na Política de IA e RIPD</td></tr>
+    <tr><td>Necessidade e minimização</td><td>3</td><td>✅ Mascaramento CPF (A-01) + anonimização (A-02)</td></tr>
+    <tr><td>Transparência ao titular</td><td>3</td><td>✅ Disclaimer de IA (A-04) + identificação de agentes</td></tr>
+    <tr><td>Segurança técnica</td><td>3</td><td>✅ Autenticação (A-05) + validação schema (A-06) + logging (A-03)</td></tr>
+    <tr><td>DPO / Encarregado</td><td>3</td><td>✅ Ato de designação criado (A-10)</td></tr>
+    <tr><td>DPIA / RIPD</td><td>3</td><td>✅ RIPD-001 publicado (A-13)</td></tr>
+    <tr><td>Registro de tratamento</td><td>3</td><td>✅ Catálogo de dados + logging de auditoria (A-19, A-03)</td></tr>
+    </tbody>
+    <tfoot><tr><th>Média</th><th>3,00</th><th>Otimizado</th></tr></tfoot>
+    </table>
+</div>
+
+<!-- Matriz MRO_RACI -->
+<div class="section">
+    <h2>Matriz MRO_RACI — Papéis</h2>
+    <table>
+    <thead><tr><th>Código</th><th>Papel</th><th>Status</th></tr></thead>
+    <tbody>
+    <tr><td>PAT</td><td>Patrocinador Executivo</td><td><span class="pill ok">Ato de designação criado (A-09)</span></td></tr>
+    <tr><td>GPR</td><td>Gestor do Projeto</td><td><span class="pill ok">Ativo</span></td></tr>
+    <tr><td>ARQ</td><td>Arquiteto de IA</td><td><span class="pill ok">Ativo</span></td></tr>
+    <tr><td>GOV</td><td>Analista de Governança</td><td><span class="pill ok">Ativo (FACIN_IA)</span></td></tr>
+    <tr><td>DEV</td><td>Desenvolvedor</td><td><span class="pill ok">Ativo — app_governado.py</span></td></tr>
+    <tr><td>AUD</td><td>Auditor</td><td><span class="pill ok">Ato de designação criado (A-11)</span></td></tr>
+    <tr><td>DPO</td><td>Encarregado de Dados</td><td><span class="pill ok">Ato de designação criado (A-10)</span></td></tr>
+    <tr><td>USR</td><td>Usuário Final</td><td><span class="pill ok">Pesquisa de satisfação ativa (A-25)</span></td></tr>
+    </tbody>
+    </table>
+</div>
+
+</div>
+
+<!-- Artefatos de Governança -->
+<div class="section">
+    <h2>Artefatos de Governança — Plano de Ação Nível 3 (27 ações)</h2>
+    <table>
+    <thead><tr><th>Ação</th><th>Artefato</th><th>Tipo</th><th>Status</th></tr></thead>
+    <tbody>
+    <tr><td>A-01</td><td><code>app_governado.py</code> — mascara_cpf()</td><td>Código</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-02</td><td><code>app_governado.py</code> — anonimiza_para_api()</td><td>Código</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-03</td><td><code>app_governado.py</code> — sql_audit logger</td><td>Código</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-04</td><td><code>app_governado.py</code> — st.warning()</td><td>Código</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-05</td><td><code>app_governado.py</code> — check_authentication()</td><td>Código</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-06</td><td><code>app_governado.py</code> — valida_schema_sql()</td><td>Código</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-07</td><td>POL_IA_001_Politica_Institucional_IA.md</td><td>Documento</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-08</td><td>POR_IA_001_Portfolio_Casos_Uso.md</td><td>Documento</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-09</td><td>ATO_PAT_001_Designacao_Patrocinador.md</td><td>Ato</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-10</td><td>ATO_DPO_001_Designacao_Encarregado.md</td><td>Ato</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-11</td><td>ATO_AUD_001_Designacao_Auditor.md</td><td>Ato</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-12</td><td>prompts/prompts_v1.0.md</td><td>Documento</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-13</td><td>RIPD_001_Relatorio_Impacto.md</td><td>Documento</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-14</td><td>PRC_INC_001_Processo_Incidentes.md</td><td>Processo</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-15</td><td>testes/test_app.py (30 testes)</td><td>Código</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-16</td><td><code>app_governado.py</code> — check_api_health()</td><td>Código</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-17</td><td><code>app_governado.py</code> — fallback bidirecional</td><td>Código</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-18</td><td>PRC_GI_001_Gestao_Incidentes.md</td><td>Processo</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-19</td><td>CAT_DAD_001_Catalogo_Dados.md</td><td>Documento</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-20</td><td>PRC_AMB_001_Segregacao_Ambientes.md</td><td>Documento</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-21</td><td>PRC_CAP_001_Programa_Capacitacao.md</td><td>Documento</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-22</td><td><code>app_governado.py</code> — quota 50 req/sessão</td><td>Código</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-23</td><td>IND_VAL_001_Metas_Valor.md</td><td>Documento</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-24</td><td>AUD_ACE_001_Auditoria_Acessibilidade.md</td><td>Documento</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-25</td><td><code>app_governado.py</code> — formulário satisfação</td><td>Código</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-26</td><td>AUD_GOV_001_Auditoria_Governanca.md</td><td>Template</td><td><span class="pill ok">✅</span></td></tr>
+    <tr><td>A-27</td><td>Reavaliacao_Maturidade_v2.md</td><td>Reavaliação</td><td><span class="pill ok">✅</span></td></tr>
+    </tbody>
+    </table>
+</div>
+
+<!-- Roadmap -->
+<div class="section">
+    <h2>Plano de Ação Nível 3 — Execução</h2>
+    <table>
+    <thead><tr><th>Fase</th><th>Prazo</th><th>Ações Prioritárias</th><th>Riscos Mitigados</th></tr></thead>
+    <tbody>
+    <tr>
+        <td><strong>Fase 1</strong> — Proteção</td>
+        <td>Sem 1-4</td>
+        <td>✅ Mascaramento CPF (A-01) · Anonimização (A-02) · Logging (A-03) · Disclaimer (A-04) · Autenticação (A-05) · Validação schema (A-06)</td>
+        <td>RA-02, RA-04, RA-09, RA-01</td>
+    </tr>
+    <tr>
+        <td><strong>Fase 2</strong> — Formalização</td>
+        <td>Sem 5-8</td>
+        <td>✅ Política IA (A-07) · Portfólio (A-08) · PAT/DPO/AUD (A-09~11) · Prompts (A-12) · RIPD (A-13) · Incidentes (A-14)</td>
+        <td>EG1, EG2, EG3, TC1, DI2, ER1, ER3</td>
+    </tr>
+    <tr>
+        <td><strong>Fase 3</strong> — Qualidade</td>
+        <td>Sem 9-14</td>
+        <td>✅ Testes pytest (A-15) · Monitoramento (A-16) · Fallback (A-17) · Gestão incidentes (A-18) · Catálogo dados (A-19) · Ambientes (A-20) · Capacitação (A-21) · Quota (A-22)</td>
+        <td>DO2, DI3, DO4, DI1, TC2, TC3, DO3</td>
+    </tr>
+    <tr>
+        <td><strong>Fase 4</strong> — Valor</td>
+        <td>Sem 15-18</td>
+        <td>✅ Metas de valor (A-23) · Acessibilidade (A-24) · Satisfação (A-25) · Auditoria (A-26) · Reavaliação (A-27)</td>
+        <td>IV1, IV2, IV3, ER3</td>
+    </tr>
+    </tbody>
+    </table>
+</div>
+
+<!-- Arquitetura -->
+<div class="section">
+    <h2>Arquitetura do Sistema</h2>
+    <div class="mermaid">
+flowchart TB
+    subgraph Apresentacao[Camada de Apresentação]
+        WEB[Interface Web - Streamlit]
+        SIDEBAR[Barra Lateral - Chaves + Memória]
+    end
+    subgraph Orquestracao[Camada de Orquestração]
+        GRAPH[Grafo LangGraph - StateGraph]
+        ROUTER[Roteador - router_logic]
+    end
+    subgraph Agentes[Camada de Agentes]
+        GROQ[Agente Groq - Llama 3.1]
+        OPENAI[Agente OpenAI - GPT-3.5]
+    end
+    subgraph Ferramentas[Camada de Ferramentas]
+        TOOL[query_folha_database]
+    end
+    subgraph Dados[Camada de Dados]
+        DB[(SQLite - folha_pagamento.db)]
+    end
+    WEB --> GRAPH
+    SIDEBAR --> WEB
+    GRAPH --> ROUTER
+    ROUTER --> GROQ
+    ROUTER --> OPENAI
+    GROQ --> TOOL
+    OPENAI --> TOOL
+    TOOL --> DB
+    </div>
+</div>
+
+<!-- Erros -->
+<div class="section">
+    <h2>Erros Identificados</h2>
+    <table>
+    <thead><tr><th>ID</th><th>Achado</th><th>Impacto</th><th>Status</th></tr></thead>
+    <tbody>
+    <tr><td>ERR-001</td><td>CPF armazenado em texto claro</td><td>Risco LGPD</td><td><span class="pill ok">✅ Mascaramento A-01</span></td></tr>
+    <tr><td>ERR-002</td><td>Dados pessoais enviados a APIs externas</td><td>Transferência internacional</td><td><span class="pill ok">✅ Anonimização A-02</span></td></tr>
+    <tr><td>ERR-003</td><td>Sem autenticação na interface</td><td>Acesso não autorizado</td><td><span class="pill ok">✅ Autenticação A-05</span></td></tr>
+    <tr><td>ERR-004</td><td>Sem testes automatizados</td><td>Risco de regressão</td><td><span class="pill ok">✅ 30 testes pytest A-15</span></td></tr>
+    <tr><td>ERR-005</td><td>Referência a "CRM" no código (inconsistência)</td><td>Nomenclatura</td><td><span class="pill info">Código original preservado</span></td></tr>
+    <tr><td>ERR-006</td><td>Logs via print() sem persistência</td><td>Sem auditoria</td><td><span class="pill ok">✅ Logging rotacionado A-03</span></td></tr>
+    <tr><td>ERR-007</td><td>Prompt OpenAI referencia colunas inexistentes</td><td>SQL com erro</td><td><span class="pill ok">✅ Prompts corrigidos A-12</span></td></tr>
+    </tbody>
+    </table>
+</div>
+
+</div>
+
+<div class="footer">
+    Conversa_Folha_doc — Dashboard Executivo &nbsp;|&nbsp; Template FACIN_IA &nbsp;|&nbsp; Claude Opus 4.6 &nbsp;|&nbsp; 29 de março de 2026<br/>
+    Gerado pelo agente FACIN_IA · <code>generate_project_docs.py</code>
+</div>
+
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+</script>
+</body>
+</html>

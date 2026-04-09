@@ -1,0 +1,15 @@
+{
+  "name": "facin-ia",
+  "description": "Plugin do metodo FACIN_IA para GitHub Copilot com agente, skill e comando de diagnostico.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "agents": [
+    "./agents/facin-ia.md"
+  ],
+  "commands": [
+    "./commands/facin-ia-diagnostico.md"
+  ],
+  "skills": [
+    "./skills/facin-ia/"
+  ]
+}

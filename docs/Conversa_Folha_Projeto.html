@@ -1,0 +1,194 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Conversa_Folha_Foundry - Projeto Consolidado</title><style>
+:root { --bg: #f4f1e8; --panel: #fffaf0; --ink: #17324d; --line: #d4c7ad; --accent: #0b5c63; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Segoe UI, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+main { max-width: 1100px; margin: 0 auto; padding: 28px 22px 40px; }
+article { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: 0 16px 36px rgba(23,50,77,0.08); }
+h1, h2, h3, h4 { color: #0b3a66; }
+h1 { font-size: 32px; margin-top: 0; }
+h2 { border-top: 1px solid var(--line); padding-top: 18px; }
+p, li { line-height: 1.6; }
+a { color: var(--accent); }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 8px; vertical-align: top; }
+th { background: #eadfc6; text-align: left; }
+code { background: #efe5d1; padding: 2px 4px; }
+pre { background: #f7f0e5; padding: 14px; overflow-x: auto; border-radius: 14px; }
+.mermaid { margin: 24px 0; text-align: center; overflow-x: auto; }
+</style></head><body><main><article><h1 id="conversa_folha_foundry-projeto-consolidado">Conversa_Folha_Foundry - Projeto Consolidado</h1>
+<p>Projeto de Execução da Migração Técnica do Sistema Conversa com a Folha para Microsoft Foundry</p>
+<p>Autor: Guttenberg Ferreira Passos<br />
+Modelo LLM utilizado: GPT-5.4<br />
+Ambiente validado: figmm<br />
+Data: 8 de abril de 2026</p>
+<hr />
+<h2 id="1-identificacao-do-projeto">1. Identificação do Projeto</h2>
+<ul>
+<li><strong>Projeto</strong>: Conversa_Folha_Foundry</li>
+<li><strong>Sistema avaliado</strong>: Conversa com a Folha de Pagamento - V6 Foundry</li>
+<li><strong>Domínio</strong>: Inteligência Artificial aplicada à consulta de folha de pagamento com governança FACIN_IA</li>
+<li><strong>Responsável</strong>: Guttenberg Ferreira Passos</li>
+<li><strong>Base metodológica</strong>: FACIN_IA, Modelo de Responsabilidade Organizacional (MRO) e Spec-Driven Development</li>
+<li><strong>Princípio fundamental</strong>: a solução v6 materializa artefatos governados de prompt, modelo, dado e decisão sem alterar o legado original</li>
+</ul>
+<hr />
+<h2 id="2-especificacao-funcional">2. Especificação Funcional</h2>
+<p>A solução <strong>Conversa_Folha_Foundry</strong> executa o plano de migração técnica do sistema Conversa com a Folha para uma implementação v6 preparada para Microsoft Foundry, preservando integralmente a pasta <code>Conversa_Folha/</code> como baseline somente leitura e criando uma nova pasta operacional dedicada.</p>
+<p>O objetivo funcional desta entrega é disponibilizar uma solução conversacional governada, rastreável e validável, capaz de:</p>
+<ol>
+<li>Operar consultas analíticas sobre a folha de pagamento em modo controlado</li>
+<li>Integrar o projeto à arquitetura alvo de Azure AI Foundry</li>
+<li>Minimizar dados antes do uso conversacional</li>
+<li>Registrar trilha de auditoria por <code>trace_id</code></li>
+<li>Validar a solução por suíte local e parecer automatizado de prontidão</li>
+<li>Publicar artefatos em Markdown, HTML e PDF no padrão documental do workspace</li>
+</ol>
+<p>A verificação técnica local foi concluída com resultados favoráveis: a suíte executou 4 de 4 casos com taxa de sucesso de 100.0%, e o parecer final classificou a solução como capacitada para futura implementação em produção na Microsoft, embora ainda não apta a go-live imediato.</p>
+<hr />
+<h2 id="3-especificacao-tecnica">3. Especificação Técnica</h2>
+<h3 id="31-estrategia-de-implementacao">3.1 Estratégia de Implementação</h3>
+<p>A implementação foi realizada por segregação estrutural:</p>
+<ul>
+<li>A pasta <code>Conversa_Folha/</code> foi mantida como fonte de análise e baseline funcional</li>
+<li>A pasta <code>Conversa_Folha_Foundry/</code> concentra o código executado da v6</li>
+<li>As pastas <code>docs/</code> e <code>errors/</code> concentram a publicação documental institucional</li>
+</ul>
+<h3 id="32-componentes-implementados">3.2 Componentes Implementados</h3>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app.py</code></td>
+<td>Interface Streamlit da solução v6</td>
+</tr>
+<tr>
+<td><code>assistant_service.py</code></td>
+<td>Orquestração conversacional e uso do cliente Foundry</td>
+</tr>
+<tr>
+<td><code>foundry_client.py</code></td>
+<td>Integração preparada para Azure AI Foundry e fallback controlado</td>
+</tr>
+<tr>
+<td><code>data_access.py</code></td>
+<td>Validação e execução segura de SQL somente leitura</td>
+</tr>
+<tr>
+<td><code>audit.py</code></td>
+<td>Trilha de auditoria por <code>trace_id</code></td>
+</tr>
+<tr>
+<td><code>create_db.py</code></td>
+<td>Criação da base minimizada a partir do legado</td>
+</tr>
+<tr>
+<td><code>evaluate_solution.py</code></td>
+<td>Suíte local de avaliação</td>
+</tr>
+<tr>
+<td><code>assess_readiness.py</code></td>
+<td>Parecer automatizado de maturidade e prontidão</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-metricas-consolidadas">3.3 Métricas Consolidadas</h3>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arquivos Python v6</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Linhas Python v6</td>
+<td>950</td>
+</tr>
+<tr>
+<td>Funções identificadas</td>
+<td>37</td>
+</tr>
+<tr>
+<td>Classes identificadas</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Dependências declaradas</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Registros minimizados</td>
+<td>206</td>
+</tr>
+<tr>
+<td>Servidores distintos</td>
+<td>200</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-resultado-da-validacao-tecnica">3.4 Resultado da Validação Técnica</h3>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Casos aprovados</td>
+<td>5 de 5</td>
+</tr>
+<tr>
+<td>Taxa de aprovação</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>Índice de maturidade</td>
+<td>3,27 - Nível 3 — Otimizado</td>
+</tr>
+<tr>
+<td>Parecer de prontidão</td>
+<td>Capacitado para futura implementação em produção na Microsoft, com controles formais de LGPD, auditoria, testes automatizados e gating de go-live. Ainda depende de provisioning de recursos Foundry, Entra ID e observabilidade corporativa para producao plena.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-criterios-de-aceitacao">4. Critérios de Aceitação</h2>
+<p>O projeto é considerado aderente quando:</p>
+<ol>
+<li>A pasta <code>Conversa_Folha/</code> permanecer sem alteração</li>
+<li>A pasta <code>Conversa_Folha_Foundry/</code> existir com implementação operacional dedicada</li>
+<li>Os artefatos <code>evaluation_report.json</code> e <code>readiness_report.json</code> estiverem atualizados</li>
+<li>Os documentos estiverem disponíveis em <code>.md</code>, <code>.html</code> e <code>.pdf</code></li>
+<li>A documentação refletir a execução real da v6 e sua prontidão para produção futura</li>
+</ol>
+<hr />
+<h2 id="5-testes-derivados">5. Testes Derivados</h2>
+<ol>
+<li>Verificar a criação da base minimizada e dos artefatos em <code>Conversa_Folha_Foundry/artifacts/</code></li>
+<li>Confirmar a taxa de sucesso da suíte local</li>
+<li>Verificar a publicação em <code>docs/</code> e <code>errors/</code> nos três formatos</li>
+<li>Garantir a preservação do código legado sem alterações</li>
+</ol>
+<hr />
+<h2 id="6-restricoes-de-ia">6. Restrições de IA</h2>
+<ol>
+<li>O ambiente autorizado para execução e geração permanece exclusivamente <code>figmm</code></li>
+<li>O modelo principal de referência do projeto é GPT-5.4</li>
+<li>O fallback declarativo permanece como Claude Opus 4.6, condicionado à governança definida</li>
+<li>A solução não substitui revisão humana nem homologação institucional</li>
+</ol>
+<hr />
+<h2 id="7-conclusao-executiva">7. Conclusão Executiva</h2>
+<p>A versão v6 materializa a migração para um estado de implementação controlada, governada e preparada para futura implantação na Microsoft. O projeto está capacitado para futura implementação em produção, porém ainda não apto a go-live imediato.</p></article></main><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({ startOnLoad: true });</script>
+</body></html>

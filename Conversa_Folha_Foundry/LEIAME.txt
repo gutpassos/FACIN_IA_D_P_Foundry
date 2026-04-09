@@ -1,0 +1,16 @@
+Conversa_Folha_Foundry - versao v6
+
+Esta versao implementa a adaptacao para Microsoft Foundry sem alterar a pasta original Conversa_Folha.
+
+Modo de uso:
+1. Execute create_db.py para gerar a base minimizada.
+2. Execute pytest para validar controles automatizados.
+3. Execute evaluate_solution.py para validar os casos basicos.
+4. Execute assess_readiness.py para gerar o parecer de prontidao.
+5. Suba a interface com streamlit run app.py.
+
+Observacoes:
+- O modo padrao local e mock-controlado.
+- Para uso real com Foundry, configure FOUNDRY_PROJECT_ENDPOINT, os deployments aprovados e FOUNDRY_LIVE_APPROVED=true.
+- Consultas por CPF bruto sao bloqueadas e respostas com dado pessoal permanecem em sintese local controlada.
+- Toda resposta continua sujeita a revisao humana.

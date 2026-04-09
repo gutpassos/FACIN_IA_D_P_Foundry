@@ -1,0 +1,53 @@
+{
+  "prompt": {
+    "id": "PRM-CF-FDR-001",
+    "nome": "Gerador de SQL governado",
+    "versao": "v6",
+    "status": "aprovado-para-validacao",
+    "controle": "versionado em codigo e documentacao"
+  },
+  "modelo": {
+    "principal": "gpt-5.4",
+    "fallback": "claude-opus-4-6",
+    "politica_fallback": "uso apenas mediante indisponibilidade ou decisao formal"
+  },
+  "papeis": {
+    "pat": {
+      "titular": "Patrocinio Executivo Provisorio",
+      "status": "designado-provisorio",
+      "revisao": "mensal"
+    },
+    "dpo": {
+      "titular": "DPO Corporativo Provisorio",
+      "status": "designado-provisorio",
+      "revisao": "mensal"
+    }
+  },
+  "dado": {
+    "fonte_origem": "../Conversa_Folha/folha_pe_200linhas.csv",
+    "fonte_operacional": "data/folha_foundry.db",
+    "tratamento": "cpf mascarado e matricula pseudonimizada por hash"
+  },
+  "lgpd": {
+    "base_legal": "execucao de politica publica e atendimento institucional",
+    "relatorio_impacto": "realizado para fase de validacao",
+    "transferencia_externa": "permitida apenas com endpoint corporativo aprovado e sem identificadores diretos"
+  },
+  "controles": {
+    "sanitizacao_entrada": true,
+    "bloqueio_cpf_bruto": true,
+    "resposta_local_para_dado_pessoal": true,
+    "aprovacao_formal_go_live": true,
+    "revisao_periodica_raci": true
+  },
+  "operacao": {
+    "revisao_periodica_dias": 30,
+    "go_live_requer_pat_e_dpo": true,
+    "go_live_requer_aprovacao_formal": true
+  },
+  "decisao": {
+    "tipo": "apoio analitico",
+    "restricao": "nao substituir revisao humana",
+    "trilha": "logs/audit_log.jsonl"
+  }
+}

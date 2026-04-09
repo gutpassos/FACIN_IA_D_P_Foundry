@@ -1,0 +1,324 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Conversa_Folha_Foundry - Documentação do Código Python</title><style>
+:root { --bg: #f4f1e8; --panel: #fffaf0; --ink: #17324d; --line: #d4c7ad; --accent: #0b5c63; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Segoe UI, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+main { max-width: 1100px; margin: 0 auto; padding: 28px 22px 40px; }
+article { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: 0 16px 36px rgba(23,50,77,0.08); }
+h1, h2, h3, h4 { color: #0b3a66; }
+h1 { font-size: 32px; margin-top: 0; }
+h2 { border-top: 1px solid var(--line); padding-top: 18px; }
+p, li { line-height: 1.6; }
+a { color: var(--accent); }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 8px; vertical-align: top; }
+th { background: #eadfc6; text-align: left; }
+code { background: #efe5d1; padding: 2px 4px; }
+pre { background: #f7f0e5; padding: 14px; overflow-x: auto; border-radius: 14px; }
+.mermaid { margin: 24px 0; text-align: center; overflow-x: auto; }
+</style></head><body><main><article><h1 id="conversa_folha_foundry-documentacao-do-codigo-python">Conversa_Folha_Foundry - Documentação do Código Python</h1>
+<p>Autor: Guttenberg Ferreira Passos<br />
+Modelo LLM de referência do projeto: GPT-5.4<br />
+Ambiente validado: figmm<br />
+Data: 8 de abril de 2026</p>
+<hr />
+<h2 id="1-escopo">1. Escopo</h2>
+<p>Este documento descreve a implementação v6 localizada em Conversa_Folha_Foundry/. A pasta Conversa_Folha/ foi preservada como baseline legada somente leitura.</p>
+<p>A documentação foi produzida por análise estática dos módulos Python da pasta v6, acompanhada dos artefatos de avaliação e prontidão gerados pela execução local do projeto.</p>
+<h2 id="2-inventario-consolidado">2. Inventário Consolidado</h2>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th style="text-align: right;">Linhas</th>
+<th style="text-align: right;">Classes</th>
+<th style="text-align: right;">Funções</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>app.py</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>Interface Streamlit e composição da experiência conversacional v6.</td>
+</tr>
+<tr>
+<td>assess_readiness.py</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td>Cálculo automatizado de maturidade e prontidão futura para produção.</td>
+</tr>
+<tr>
+<td>assistant_service.py</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td>Orquestração da conversa, montagem de contexto e chamadas ao cliente Foundry.</td>
+</tr>
+<tr>
+<td>audit.py</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td>Registro rastreável de execução e eventos em trilha JSONL.</td>
+</tr>
+<tr>
+<td>config.py</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td>Leitura e centralização das configurações da solução.</td>
+</tr>
+<tr>
+<td>create_db.py</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td>Criação da base minimizada a partir dos dados legados.</td>
+</tr>
+<tr>
+<td>data_access.py</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td>Acesso controlado ao SQLite com restrição a operações de leitura.</td>
+</tr>
+<tr>
+<td>evaluate_solution.py</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td>Suíte local de testes e verificação funcional da v6.</td>
+</tr>
+<tr>
+<td>foundry_client.py</td>
+<td style="text-align: right;">177</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td>Abstração de acesso ao Azure AI Foundry e fallback controlado.</td>
+</tr>
+<tr>
+<td>governance.py</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td>Regras e estruturas de governança aplicadas à operação da v6.</td>
+</tr>
+<tr>
+<td>prompts.py</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>Definição dos prompts e instruções operacionais do assistente.</td>
+</tr>
+<tr>
+<td>TOTAL</td>
+<td style="text-align: right;">950</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">37</td>
+<td>Implementação consolidada da v6</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-arquitetura-do-sistema">3. Arquitetura do Sistema</h2>
+<p>A implementação Conversa_Folha_Foundry está organizada em quatro camadas principais:</p>
+<ol>
+<li><strong>Camada de Interface</strong> — Streamlit para interação do usuário e acionamento da solução.</li>
+<li><strong>Camada de Orquestração</strong> — serviço conversacional e cliente Foundry.</li>
+<li><strong>Camada de Governança</strong> — auditoria, configuração e regras de controle.</li>
+<li><strong>Camada de Dados</strong> — acesso SQLite minimizado, suíte de avaliação e relatórios de prontidão.</li>
+</ol>
+<h3 id="31-diagrama-de-componentes">3.1 Diagrama de Componentes</h3>
+<div class="mermaid">flowchart TB
+    U[Usuário] --> UI[app.py - Streamlit]
+    UI --> SERVICE[assistant_service.py]
+    SERVICE --> FOUNDRY[foundry_client.py]
+    SERVICE --> PROMPTS[prompts.py]
+    SERVICE --> ACCESS[data_access.py]
+    SERVICE --> AUDIT[audit.py]
+    ACCESS --> DB[(SQLite minimizado)]
+    CREATEDB[create_db.py] --> DB
+    EVAL[evaluate_solution.py] --> SERVICE
+    READY[assess_readiness.py] --> EVAL
+    GOV[governance.py] --> SERVICE
+    CONFIG[config.py] --> UI
+</div>
+<h3 id="32-fluxo-de-execucao">3.2 Fluxo de Execução</h3>
+<div class="mermaid">sequenceDiagram
+    participant User as Usuário
+    participant App as app.py
+    participant Service as assistant_service.py
+    participant Foundry as foundry_client.py
+    participant Data as data_access.py
+    participant Audit as audit.py
+    participant DB as SQLite
+
+    User->>App: Envia pergunta
+    App->>Service: Processa requisição
+    Service->>Foundry: Solicita resposta do modelo
+    Service->>Data: Executa consulta segura
+    Data->>DB: SELECT controlado
+    DB-->>Data: Resultado da consulta
+    Data-->>Service: Dados formatados
+    Service->>Audit: Registra trilha JSONL
+    Service-->>App: Resposta consolidada
+    App-->>User: Exibe resultado
+</div>
+<hr />
+<h2 id="4-modulos-documentados">4. Módulos Documentados</h2>
+<h3 id="41-apppy">4.1 app.py</h3>
+<ul>
+<li><strong>Responsabilidade</strong>: Interface Streamlit e composição da experiência conversacional v6.</li>
+<li><strong>Linhas analisadas</strong>: 80</li>
+<li><strong>Imports</strong>: 6</li>
+<li><strong>Classes</strong>: 0</li>
+<li><strong>Funções</strong>: 0</li>
+<li><strong>Classes identificadas</strong>: Nenhuma classe declarada</li>
+<li><strong>Funções identificadas</strong>: Nenhuma função declarada</li>
+</ul>
+<h3 id="42-assess_readinesspy">4.2 assess_readiness.py</h3>
+<ul>
+<li><strong>Responsabilidade</strong>: Cálculo automatizado de maturidade e prontidão futura para produção.</li>
+<li><strong>Linhas analisadas</strong>: 118</li>
+<li><strong>Imports</strong>: 5</li>
+<li><strong>Classes</strong>: 0</li>
+<li><strong>Funções</strong>: 3</li>
+<li><strong>Classes identificadas</strong>: Nenhuma classe declarada</li>
+<li><strong>Funções identificadas</strong>: <code>_has_pytest_suite</code>, <code>_compute_dimensions</code>, <code>run_readiness_assessment</code></li>
+</ul>
+<h3 id="43-assistant_servicepy">4.3 assistant_service.py</h3>
+<ul>
+<li><strong>Responsabilidade</strong>: Orquestração da conversa, montagem de contexto e chamadas ao cliente Foundry.</li>
+<li><strong>Linhas analisadas</strong>: 135</li>
+<li><strong>Imports</strong>: 7</li>
+<li><strong>Classes</strong>: 2</li>
+<li><strong>Funções</strong>: 4</li>
+<li><strong>Classes identificadas</strong>: <code>InteractionResult</code>, <code>FoundryConversationService</code></li>
+<li><strong>Funções identificadas</strong>: <code>__init__</code>, <code>ask</code>, <code>_audit</code>, <code>interaction_to_dict</code></li>
+</ul>
+<h3 id="44-auditpy">4.4 audit.py</h3>
+<ul>
+<li><strong>Responsabilidade</strong>: Registro rastreável de execução e eventos em trilha JSONL.</li>
+<li><strong>Linhas analisadas</strong>: 21</li>
+<li><strong>Imports</strong>: 6</li>
+<li><strong>Classes</strong>: 0</li>
+<li><strong>Funções</strong>: 3</li>
+<li><strong>Classes identificadas</strong>: Nenhuma classe declarada</li>
+<li><strong>Funções identificadas</strong>: <code>new_trace_id</code>, <code>utc_now_iso</code>, <code>append_audit_record</code></li>
+</ul>
+<h3 id="45-configpy">4.5 config.py</h3>
+<ul>
+<li><strong>Responsabilidade</strong>: Leitura e centralização das configurações da solução.</li>
+<li><strong>Linhas analisadas</strong>: 62</li>
+<li><strong>Imports</strong>: 5</li>
+<li><strong>Classes</strong>: 1</li>
+<li><strong>Funções</strong>: 4</li>
+<li><strong>Classes identificadas</strong>: <code>Settings</code></li>
+<li><strong>Funções identificadas</strong>: <code>live_mode_enabled</code>, <code>live_mode_requested</code>, <code>runtime_mode_label</code>, <code>get_settings</code></li>
+</ul>
+<h3 id="46-create_dbpy">4.6 create_db.py</h3>
+<ul>
+<li><strong>Responsabilidade</strong>: Criação da base minimizada a partir dos dados legados.</li>
+<li><strong>Linhas analisadas</strong>: 58</li>
+<li><strong>Imports</strong>: 5</li>
+<li><strong>Classes</strong>: 0</li>
+<li><strong>Funções</strong>: 3</li>
+<li><strong>Classes identificadas</strong>: Nenhuma classe declarada</li>
+<li><strong>Funções identificadas</strong>: <code>mask_cpf</code>, <code>hash_matricula</code>, <code>build_database</code></li>
+</ul>
+<h3 id="47-data_accesspy">4.7 data_access.py</h3>
+<ul>
+<li><strong>Responsabilidade</strong>: Acesso controlado ao SQLite com restrição a operações de leitura.</li>
+<li><strong>Linhas analisadas</strong>: 97</li>
+<li><strong>Imports</strong>: 5</li>
+<li><strong>Classes</strong>: 1</li>
+<li><strong>Funções</strong>: 4</li>
+<li><strong>Classes identificadas</strong>: <code>QueryResult</code></li>
+<li><strong>Funções identificadas</strong>: <code>row_count</code>, <code>validate_select_query</code>, <code>execute_select_query</code>, <code>rows_to_markdown_table</code></li>
+</ul>
+<h3 id="48-evaluate_solutionpy">4.8 evaluate_solution.py</h3>
+<ul>
+<li><strong>Responsabilidade</strong>: Suíte local de testes e verificação funcional da v6.</li>
+<li><strong>Linhas analisadas</strong>: 59</li>
+<li><strong>Imports</strong>: 5</li>
+<li><strong>Classes</strong>: 0</li>
+<li><strong>Funções</strong>: 1</li>
+<li><strong>Classes identificadas</strong>: Nenhuma classe declarada</li>
+<li><strong>Funções identificadas</strong>: <code>run_evaluation</code></li>
+</ul>
+<h3 id="49-foundry_clientpy">4.9 foundry_client.py</h3>
+<ul>
+<li><strong>Responsabilidade</strong>: Abstração de acesso ao Azure AI Foundry e fallback controlado.</li>
+<li><strong>Linhas analisadas</strong>: 177</li>
+<li><strong>Imports</strong>: 8</li>
+<li><strong>Classes</strong>: 2</li>
+<li><strong>Funções</strong>: 9</li>
+<li><strong>Classes identificadas</strong>: <code>ModelOutput</code>, <code>FoundryClientFacade</code></li>
+<li><strong>Funções identificadas</strong>: <code>__init__</code>, <code>live_mode_enabled</code>, <code>generate_sql</code>, <code>generate_answer</code>, <code>_get_openai_client</code>, <code>_generate_sql_live</code>, <code>_generate_answer_live</code>, <code>_generate_sql_mock</code>, <code>_generate_answer_mock</code></li>
+</ul>
+<h3 id="410-governancepy">4.10 governance.py</h3>
+<ul>
+<li><strong>Responsabilidade</strong>: Regras e estruturas de governança aplicadas à operação da v6.</li>
+<li><strong>Linhas analisadas</strong>: 90</li>
+<li><strong>Imports</strong>: 6</li>
+<li><strong>Classes</strong>: 1</li>
+<li><strong>Funções</strong>: 6</li>
+<li><strong>Classes identificadas</strong>: <code>QuestionGovernanceAssessment</code></li>
+<li><strong>Funções identificadas</strong>: <code>redact_sensitive_text</code>, <code>assess_question</code>, <code>result_requires_local_answer</code>, <code>list_active_controls</code>, <code>governance_roles_status</code>, <code>load_governance_catalog</code></li>
+</ul>
+<h3 id="411-promptspy">4.11 prompts.py</h3>
+<ul>
+<li><strong>Responsabilidade</strong>: Definição dos prompts e instruções operacionais do assistente.</li>
+<li><strong>Linhas analisadas</strong>: 53</li>
+<li><strong>Imports</strong>: 1</li>
+<li><strong>Classes</strong>: 0</li>
+<li><strong>Funções</strong>: 0</li>
+<li><strong>Classes identificadas</strong>: Nenhuma classe declarada</li>
+<li><strong>Funções identificadas</strong>: Nenhuma função declarada</li>
+</ul>
+<h2 id="5-achados-tecnicos-relevantes">5. Achados Técnicos Relevantes</h2>
+<ol>
+<li>A v6 troca a dependência direta do legado por uma fachada preparada para Azure AI Foundry.</li>
+<li>A base operacional foi minimizada antes do uso conversacional.</li>
+<li>A auditoria técnica foi externalizada em JSONL com trace_id.</li>
+<li>A solução possui fallback controlado para manter validação local na ausência de endpoint Foundry provisionado.</li>
+<li>A documentação automatizada agora reflete a arquitetura e os módulos reais da pasta Conversa_Folha_Foundry/.</li>
+</ol>
+<h2 id="6-resultado-da-execucao">6. Resultado da Execução</h2>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Banco v6</td>
+<td>Criado com sucesso</td>
+</tr>
+<tr>
+<td>Suíte local</td>
+<td>100.0% de aprovação</td>
+</tr>
+<tr>
+<td>Score ponderado de prontidão</td>
+<td>4.09</td>
+</tr>
+<tr>
+<td>Situação para produção futura</td>
+<td>Capacitado para futura implementação em produção na Microsoft, com controles formais de LGPD, auditoria, testes automatizados e gating de go-live. Ainda depende de provisioning de recursos Foundry, Entra ID e observabilidade corporativa para producao plena.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-observacoes-de-governanca">7. Observações de Governança</h2>
+<ol>
+<li>O código original da pasta <code>Conversa_Folha/</code> permanece preservado.</li>
+<li>A v6 introduz segregação explícita entre legado, implementação nova e artefatos de publicação.</li>
+<li>O modelo declarado para a solução v6 é GPT-5.4, com fallback formal Claude Opus 4.6.</li>
+<li>A documentação foi gerada por análise estática e pelos relatórios reais de avaliação/prontidão da solução.</li>
+</ol></article></main><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({ startOnLoad: true });</script>
+</body></html>

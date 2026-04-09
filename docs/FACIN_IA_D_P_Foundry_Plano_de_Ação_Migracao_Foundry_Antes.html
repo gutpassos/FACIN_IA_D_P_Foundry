@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>FACIN_IA_D_P_Foundry - Especificação de Migração Técnica do Conversa_Folha para Microsoft Foundry</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 32px auto; max-width: 1080px; color: #16324f; }
+    h1, h2, h3, h4 { color: #0b3a66; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+    th, td { border: 1px solid #c8d5e3; padding: 8px; vertical-align: top; }
+    th { background: #0b3a66; color: white; }
+    code { background: #eef3f8; padding: 2px 4px; }
+    blockquote { border-left: 4px solid #0b3a66; padding-left: 12px; color: #385269; }
+    </style>
+</head>
+<body>
+<h1 id="facin_ia_d_p_foundry-especificacao-de-migracao-tecnica-do-conversa_folha-para-microsoft-foundry">FACIN_IA_D_P_Foundry - Especificação de Migração Técnica do Conversa_Folha para Microsoft Foundry</h1>
+<p>Autor: Guttenberg Ferreira Passos<br />
+Modelo LLM de referência do projeto: GPT-5.4<br />
+Ambiente validado para trabalho local: figmm<br />
+Data: 11 de março de 2026</p>
+<h2 id="1-identificacao">1. Identificação</h2>
+<ul>
+<li>Projeto: FACIN_IA_D_P_Foundry</li>
+<li>Sistema-fonte: Conversa_Folha</li>
+<li>Plataforma-alvo: Microsoft Foundry</li>
+<li>Domínio: IA aplicada à folha de pagamento e apoio à decisão em contexto de políticas públicas</li>
+<li>Objetivo da migração: reestruturar a solução legada baseada em Streamlit, LangGraph e SQLite para uma arquitetura de produção orientada a agentes, governada e observável no Microsoft Foundry, sem alteração do código-fonte original nesta etapa documental</li>
+</ul>
+<h2 id="2-contexto-atual-do-sistema-fonte">2. Contexto Atual do Sistema-Fonte</h2>
+<p>O Conversa_Folha é uma aplicação Python com interface Streamlit e orquestração multiagente usando LangGraph. O sistema opera sobre um banco SQLite local e depende de chaves de API informadas em tempo de execução.</p>
+<h3 id="21-componentes-atuais">2.1 Componentes atuais</h3>
+<ol>
+<li>Interface web Streamlit em Conversa_Folha/app.py.</li>
+<li>Orquestração de agentes Groq e OpenAI em grafo LangGraph.</li>
+<li>Ferramenta local de consulta SQL restrita a SELECT.</li>
+<li>Banco SQLite local criado por Conversa_Folha/cria_db.py.</li>
+<li>Base de dados CSV e script SQL para população local.</li>
+</ol>
+<h3 id="22-limitacoes-do-desenho-atual">2.2 Limitações do desenho atual</h3>
+<ol>
+<li>Dependência de execução local e de interface Streamlit como camada primária de operação.</li>
+<li>Persistência local com SQLite, inadequada para escala, governança corporativa e integração institucional.</li>
+<li>Segredos informados manualmente pelo usuário na interface.</li>
+<li>Observabilidade limitada a prints e mensagens de execução.</li>
+<li>Acoplamento entre interface, lógica de agentes, ferramentas e acesso a dados.</li>
+<li>Ausência de mecanismos corporativos de RBAC, rede gerenciada, catálogo de ferramentas e operação centralizada.</li>
+</ol>
+<h2 id="3-premissas-de-migracao">3. Premissas de Migração</h2>
+<ol>
+<li>O escopo desta entrega é especificação técnica de migração, não refatoração de código.</li>
+<li>O código original do Conversa_Folha permanece preservado e sem alteração.</li>
+<li>A arquitetura-alvo deve aderir aos princípios do FACIN_IA: rastreabilidade, especificação governada, observabilidade e segregação entre ideação e produção.</li>
+<li>O modelo de referência do projeto é GPT-5.4, a ser configurado no catálogo e na estratégia de deployment do Foundry conforme disponibilidade do ambiente corporativo.</li>
+<li>A solução-alvo deve ser preparada para uso institucional em ambiente corporativo Microsoft, com segurança, operação e auditoria.</li>
+</ol>
+<h2 id="4-objetivos-tecnicos-da-migracao">4. Objetivos Técnicos da Migração</h2>
+<ol>
+<li>Separar interface, orquestração, ferramentas e dados em componentes implantáveis.</li>
+<li>Substituir o banco SQLite local por um backend gerenciado e auditável.</li>
+<li>Migrar a orquestração do fluxo multiagente para capacidades nativas do Microsoft Foundry sempre que possível.</li>
+<li>Centralizar segredos, identidade e permissões.</li>
+<li>Incorporar observabilidade, avaliações e governança operacional da plataforma.</li>
+<li>Preparar a solução para integração futura com Teams, Microsoft 365 ou canais institucionais.</li>
+</ol>
+<h2 id="5-arquitetura-alvo-no-microsoft-foundry">5. Arquitetura-Alvo no Microsoft Foundry</h2>
+<h3 id="51-principio-de-desenho">5.1 Princípio de desenho</h3>
+<p>A arquitetura-alvo usa o Microsoft Foundry como plano principal para gestão de agentes, modelos, ferramentas, observabilidade e políticas, deslocando o Streamlit de papel central para papel opcional de prototipação ou front-end transitório.</p>
+<h3 id="52-componentes-alvo">5.2 Componentes-alvo</h3>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Situação atual</th>
+<th>Situação-alvo no Foundry</th>
+<th>Observação de migração</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface</td>
+<td>Streamlit local</td>
+<td>Cliente web institucional, canal corporativo ou playground/agent endpoint do Foundry</td>
+<td>Streamlit pode ser mantido temporariamente apenas como casca de teste</td>
+</tr>
+<tr>
+<td>Orquestração</td>
+<td>LangGraph no app.py</td>
+<td>Agentes e workflows do Microsoft Foundry</td>
+<td>O grafo atual deve ser reexpresso como workflow de agentes</td>
+</tr>
+<tr>
+<td>Modelos</td>
+<td>Groq Llama e OpenAI GPT 3.5 hardcoded</td>
+<td>Deployment gerenciado com GPT-5.4 como referência de projeto</td>
+<td>Seleção final depende do catálogo habilitado no tenant</td>
+</tr>
+<tr>
+<td>Ferramentas</td>
+<td>Função Python local query_folha_database</td>
+<td>Ferramenta registrada no catálogo do Foundry ou API corporativa intermediária</td>
+<td>Recomendado expor consulta por serviço controlado</td>
+</tr>
+<tr>
+<td>Dados</td>
+<td>SQLite local</td>
+<td>Banco gerenciado corporativo, preferencialmente Azure SQL</td>
+<td>Remove limitação de escala e melhora auditoria</td>
+</tr>
+<tr>
+<td>Segredos</td>
+<td>Chaves digitadas na UI</td>
+<td>Managed identity, Key Vault e configuração segura do projeto</td>
+<td>Elimina exposição operacional</td>
+</tr>
+<tr>
+<td>Observabilidade</td>
+<td>prints e mensagens locais</td>
+<td>Telemetria, tracing, avaliações e dashboards do Foundry</td>
+<td>Essencial para produção</td>
+</tr>
+<tr>
+<td>Governança</td>
+<td>informal no app</td>
+<td>RBAC, policies, tagging, catálogo de ativos e trilha operacional</td>
+<td>Alinhado ao FACIN_IA</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-desenho-logico-proposto">5.3 Desenho lógico proposto</h3>
+<ol>
+<li>Um projeto no Microsoft Foundry concentra o agente principal da solução.</li>
+<li>O agente principal recebe a pergunta do usuário e aciona um workflow especializado.</li>
+<li>O workflow consulta uma ferramenta de dados corporativa em vez de acessar SQLite local.</li>
+<li>O resultado estruturado retorna ao agente, que compõe a resposta final.</li>
+<li>Logs, traces, avaliações e métricas ficam centralizados na operação da plataforma.</li>
+</ol>
+<h2 id="6-estrategia-de-migracao-por-dominio-tecnico">6. Estratégia de Migração por Domínio Técnico</h2>
+<h3 id="61-camada-de-interface">6.1 Camada de interface</h3>
+<h4 id="estado-atual">Estado atual</h4>
+<ul>
+<li>Streamlit concentra entrada do usuário, histórico de chat, exibição de mensagens, carga de segredos e inicialização do grafo.</li>
+</ul>
+<h4 id="estado-alvo">Estado-alvo</h4>
+<ul>
+<li>A interface deve consumir um endpoint do agente no Foundry ou um serviço intermediário publicado.</li>
+<li>O histórico deve migrar para mecanismo de memória/contexto gerenciado da plataforma ou para persistência controlada por aplicação.</li>
+</ul>
+<h4 id="acao-de-migracao">Ação de migração</h4>
+<ol>
+<li>Extrair a lógica de UI do núcleo conversacional.</li>
+<li>Definir contrato de entrada e saída em JSON para o agente.</li>
+<li>Avaliar publicação futura para canais como Teams ou Microsoft 365, conforme políticas organizacionais.</li>
+</ol>
+<h3 id="62-orquestracao-multiagente">6.2 Orquestração multiagente</h3>
+<h4 id="estado-atual_1">Estado atual</h4>
+<ul>
+<li>O app.py contém roteamento entre dois agentes, uso de ToolNode e alternância condicional baseada no histórico de mensagens.</li>
+</ul>
+<h4 id="estado-alvo_1">Estado-alvo</h4>
+<ul>
+<li>O fluxo deve ser convertido em workflow do Microsoft Foundry, com definição explícita de agente roteador, agente de resposta e ferramentas registradas.</li>
+</ul>
+<h4 id="acao-de-migracao_1">Ação de migração</h4>
+<ol>
+<li>Modelar o nó router como agente ou workflow de decisão.</li>
+<li>Converter as transições LangGraph em etapas de workflow nativo.</li>
+<li>Remover dependência de lógica de alternância ad hoc baseada em contagem de mensagens.</li>
+<li>Consolidar a estratégia de modelos sob política única de deployment.</li>
+</ol>
+<h3 id="63-ferramentas-e-acesso-a-dados">6.3 Ferramentas e acesso a dados</h3>
+<h4 id="estado-atual_2">Estado atual</h4>
+<ul>
+<li>A função query_folha_database executa SQL SELECT diretamente em arquivo SQLite local.</li>
+</ul>
+<h4 id="estado-alvo_2">Estado-alvo</h4>
+<ul>
+<li>O acesso a dados deve ocorrer por ferramenta controlada, API corporativa ou serviço de consulta encapsulado, com credenciais gerenciadas e trilha de auditoria.</li>
+</ul>
+<h4 id="acao-de-migracao_2">Ação de migração</h4>
+<ol>
+<li>Migrar o schema de SQLite para banco gerenciado.</li>
+<li>Expor consultas por camada de serviço com validações adicionais, paginação e limitação de escopo.</li>
+<li>Registrar a ferramenta no catálogo do Foundry ou conectá-la por integração suportada.</li>
+<li>Implementar política de consulta segura por domínio de dados, não por SQL livre quando a solução entrar em produção.</li>
+</ol>
+<h3 id="64-dados-e-persistencia">6.4 Dados e persistência</h3>
+<h4 id="estado-atual_3">Estado atual</h4>
+<ul>
+<li>O banco é recriado localmente a partir de arquivo SQL e CSV.</li>
+</ul>
+<h4 id="estado-alvo_3">Estado-alvo</h4>
+<ul>
+<li>Dados devem residir em banco corporativo versionado, com processo de ingestão controlado, logs de carga e retenção definida.</li>
+</ul>
+<h4 id="acao-de-migracao_3">Ação de migração</h4>
+<ol>
+<li>Mapear tabelas tb_servidores e tb_folha_pagamento para esquema relacional corporativo.</li>
+<li>Definir pipeline de carga inicial e incremental.</li>
+<li>Estabelecer classificação de dados, acesso por perfil e mascaramento quando aplicável.</li>
+</ol>
+<h3 id="65-seguranca-e-identidade">6.5 Segurança e identidade</h3>
+<h4 id="estado-atual_4">Estado atual</h4>
+<ul>
+<li>O usuário informa chaves de API diretamente na aplicação.</li>
+</ul>
+<h4 id="estado-alvo_4">Estado-alvo</h4>
+<ul>
+<li>O projeto deve usar identidade gerenciada, RBAC, Key Vault e políticas do Azure/Microsoft Foundry.</li>
+</ul>
+<h4 id="acao-de-migracao_4">Ação de migração</h4>
+<ol>
+<li>Eliminar a coleta de segredo na interface.</li>
+<li>Mapear papéis de desenvolvedor, operador, auditor e gestor do projeto.</li>
+<li>Definir segregação entre desenvolvimento, homologação e produção.</li>
+</ol>
+<h3 id="66-observabilidade-e-operacao">6.6 Observabilidade e operação</h3>
+<h4 id="estado-atual_5">Estado atual</h4>
+<ul>
+<li>Logs baseados em print e mensagens da interface.</li>
+</ul>
+<h4 id="estado-alvo_5">Estado-alvo</h4>
+<ul>
+<li>Tracing, monitoramento, avaliações contínuas e alertas centralizados no ecossistema do Foundry.</li>
+</ul>
+<h4 id="acao-de-migracao_5">Ação de migração</h4>
+<ol>
+<li>Definir eventos obrigatórios de telemetria por interação.</li>
+<li>Rastrear prompts, respostas, chamadas de ferramenta, latência, erro e custo.</li>
+<li>Estabelecer avaliações contínuas para qualidade, segurança e conformidade.</li>
+</ol>
+<h2 id="7-refatoracoes-necessarias-no-codigo-alvo-futuro">7. Refatorações Necessárias no Código-Alvo Futuro</h2>
+<p>Esta seção não altera o legado, mas define o backlog técnico mínimo da migração.</p>
+<h3 id="71-quebras-de-responsabilidade-recomendadas">7.1 Quebras de responsabilidade recomendadas</h3>
+<ol>
+<li>Extrair adaptadores de modelo para módulo próprio.</li>
+<li>Extrair acesso a dados para serviço isolado.</li>
+<li>Extrair workflow multiagente para camada independente da UI.</li>
+<li>Extrair contratos de mensagens e estruturas de estado para tipos dedicados.</li>
+</ol>
+<h3 id="72-componentes-candidatos-a-nova-estrutura">7.2 Componentes candidatos à nova estrutura</h3>
+<table>
+<thead>
+<tr>
+<th>Componente futuro</th>
+<th>Origem principal</th>
+<th>Papel na solução migrada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>agent_router</td>
+<td>app.py</td>
+<td>Tomada de decisão sobre fluxo e seleção de ferramentas/modelos</td>
+</tr>
+<tr>
+<td>folha_query_service</td>
+<td>app.py e cria_db.py</td>
+<td>Encapsulamento de consultas e regras de segurança de dados</td>
+</tr>
+<tr>
+<td>foundry_agent_adapter</td>
+<td>app.py</td>
+<td>Integração com SDK/API do Microsoft Foundry</td>
+</tr>
+<tr>
+<td>conversation_api</td>
+<td>app.py</td>
+<td>Endpoint de entrada para canais clientes</td>
+</tr>
+<tr>
+<td>telemetry_adapter</td>
+<td>app.py</td>
+<td>Coleta estruturada de logs, traces e métricas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-fases-propostas-de-migracao">8. Fases Propostas de Migração</h2>
+<h3 id="fase-1-preparacao-e-governanca">Fase 1 - Preparação e governança</h3>
+<ol>
+<li>Criar projeto no Microsoft Foundry.</li>
+<li>Definir ambiente, RBAC, tags, políticas e segregação por estágio.</li>
+<li>Confirmar disponibilidade regional e recursos permitidos para produção.</li>
+<li>Registrar GPT-5.4 como modelo de referência do projeto e validar o catálogo disponível no tenant.</li>
+</ol>
+<h3 id="fase-2-dados-e-ferramentas">Fase 2 - Dados e ferramentas</h3>
+<ol>
+<li>Migrar o schema para banco corporativo.</li>
+<li>Publicar serviço de consulta controlada.</li>
+<li>Validar segurança, desempenho e trilha de auditoria da camada de dados.</li>
+</ol>
+<h3 id="fase-3-agentes-e-workflows">Fase 3 - Agentes e workflows</h3>
+<ol>
+<li>Reescrever a lógica LangGraph como workflow do Foundry.</li>
+<li>Registrar ferramentas e contratos de interação.</li>
+<li>Testar cenários de perguntas operacionais, analíticas e de simulação.</li>
+</ol>
+<h3 id="fase-4-interface-e-integracao">Fase 4 - Interface e integração</h3>
+<ol>
+<li>Substituir ou desacoplar o Streamlit como interface primária.</li>
+<li>Publicar endpoint ou copilot para o canal institucional definido.</li>
+<li>Integrar autenticação corporativa e controles de sessão.</li>
+</ol>
+<h3 id="fase-5-operacao-assistida-e-corte">Fase 5 - Operação assistida e corte</h3>
+<ol>
+<li>Executar piloto controlado com usuários internos.</li>
+<li>Medir latência, qualidade de resposta, custo e conformidade.</li>
+<li>Aprovar go-live com rollback documentado.</li>
+</ol>
+<h2 id="9-requisitos-nao-funcionais-da-solucao-alvo">9. Requisitos Não Funcionais da Solução-Alvo</h2>
+<ol>
+<li>Segurança por identidade corporativa, não por segredo informado pelo usuário.</li>
+<li>Rastreabilidade de prompts, modelos, ferramentas e respostas.</li>
+<li>Observabilidade com métricas de uso, custo, falha e qualidade.</li>
+<li>Escalabilidade superior ao desenho local com SQLite.</li>
+<li>Auditabilidade para contexto de folha de pagamento e políticas públicas.</li>
+<li>Segregação clara entre prototipação, homologação e produção.</li>
+</ol>
+<h2 id="10-riscos-de-migracao-e-mitigacoes">10. Riscos de Migração e Mitigações</h2>
+<table>
+<thead>
+<tr>
+<th>Risco</th>
+<th>Impacto</th>
+<th>Mitigação proposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Indisponibilidade do modelo-alvo no catálogo corporativo</td>
+<td>atraso na arquitetura de produção</td>
+<td>validar catálogo do tenant no início da Fase 1 e manter fallback homologado</td>
+</tr>
+<tr>
+<td>Migração direta de SQL livre para produção</td>
+<td>risco de segurança e governança</td>
+<td>encapsular consultas em API controlada e reduzir superfície de consulta</td>
+</tr>
+<tr>
+<td>Acoplamento do app.py</td>
+<td>aumento do esforço de refatoração</td>
+<td>migrar por extração de responsabilidades em etapas</td>
+</tr>
+<tr>
+<td>Dependência de dados locais</td>
+<td>inconsistência operacional</td>
+<td>estabelecer carga corporativa e base de referência única</td>
+</tr>
+<tr>
+<td>Recursos de preview do Foundry</td>
+<td>risco para produção</td>
+<td>restringir produção a recursos GA ou aprovados pela governança</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-criterios-de-aceitacao-da-migracao-tecnica">11. Critérios de Aceitação da Migração Técnica</h2>
+<ol>
+<li>Existe projeto configurado no Microsoft Foundry com governança mínima definida.</li>
+<li>A solução usa backend de dados gerenciado em substituição ao SQLite local.</li>
+<li>A orquestração central já não depende do Streamlit para funcionar.</li>
+<li>Ferramentas e acessos sensíveis usam identidade e segredos gerenciados.</li>
+<li>Há telemetria, rastreio e painéis mínimos de operação.</li>
+<li>Os fluxos críticos do Conversa_Folha foram reexpressos na arquitetura-alvo.</li>
+<li>A documentação de operação, risco e rollback está publicada.</li>
+</ol>
+<h2 id="12-testes-derivados">12. Testes Derivados</h2>
+<ol>
+<li>Verificar se uma pergunta operacional simples percorre o agente e retorna resposta com rastreabilidade.</li>
+<li>Verificar se a ferramenta de dados opera sem credenciais expostas ao usuário final.</li>
+<li>Verificar se o workflow suporta chamadas de ferramenta e tratamento de erro.</li>
+<li>Verificar se há logs e traces por execução.</li>
+<li>Verificar se o acesso aos dados respeita o perfil do usuário e as políticas definidas.</li>
+<li>Verificar se a indisponibilidade do modelo ou da ferramenta produz resposta controlada e auditável.</li>
+</ol>
+<h2 id="13-restricoes-de-ia">13. Restrições de IA</h2>
+<ol>
+<li>O código-fonte original do Conversa_Folha não deve ser alterado nesta etapa de especificação.</li>
+<li>A documentação continua sendo o artefato primário de governança da migração.</li>
+<li>A passagem para produção deve evitar dependência de recursos de preview sem aprovação formal.</li>
+<li>O uso do GPT-5.4 no projeto depende de deployment autorizado no ambiente Foundry corporativo.</li>
+</ol>
+<h2 id="14-log-de-interacoes-com-ia">14. Log de Interações com IA</h2>
+<ul>
+<li>Solicitação principal: preparar uma especificação de migração técnica do Conversa_Folha para Microsoft Foundry.</li>
+<li>Base de análise: documentação já gerada do projeto consolidado, leitura estática dos módulos Python e visão geral oficial do Microsoft Foundry.</li>
+<li>Modelo de referência do projeto: GPT-5.4.</li>
+<li>Ambiente de trabalho: figmm.</li>
+<li>Instalações realizadas: nenhuma.</li>
+</ul>
+<h2 id="15-conclusao-executiva">15. Conclusão Executiva</h2>
+<p>A migração técnica do Conversa_Folha para Microsoft Foundry deve ser tratada como uma transição de arquitetura local acoplada para plataforma corporativa orientada a agentes, com dados gerenciados, identidade centralizada, ferramentas governadas e observabilidade nativa. O melhor caminho não é portar o Streamlit e o SQLite tal como estão, mas decompor o sistema atual em serviços e workflows compatíveis com a operação do Foundry, preservando o legado como referência funcional e usando o FACIN_IA como camada de governança da transformação.</p>
+</body>
+</html>

@@ -1,0 +1,252 @@
+{
+  "project": "Conversa_Folha_Foundry",
+  "version": "v6",
+  "mode": "mock-controlado",
+  "total_cases": 5,
+  "passed_cases": 5,
+  "pass_rate": 100.0,
+  "results": [
+    {
+      "trace_id": "3366519a4b384055a3eca9a4af84f3a7",
+      "question": "Quantos servidores existem na base?",
+      "sanitized_question": "Quantos servidores existem na base?",
+      "sql_query": "SELECT COUNT(*) AS total_servidores FROM tb_servidores",
+      "answer": "Pergunta processada em modo controlado (mock-controlado).\n\nSQL executado com sucesso e 1 linha(s) retornada(s).\n\nResumo dos dados:\ntotal_servidores\n---\n200\n\nResposta de apoio analitico. Exige revisao humana antes de qualquer uso administrativo.",
+      "columns": [
+        "total_servidores"
+      ],
+      "rows": [
+        [
+          200
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "mode": "mock-controlado",
+      "deployment": "heuristica-local",
+      "risk_level": "baixo",
+      "governance_controls": [
+        "sanitizacao_entrada",
+        "bloqueio_cpf_bruto",
+        "resposta_local_para_dado_pessoal",
+        "aprovacao_formal_go_live",
+        "revisao_periodica_raci"
+      ],
+      "warnings": [],
+      "case_id": "EVA-01",
+      "expected_focus": "contagem de servidores",
+      "passed": true
+    },
+    {
+      "trace_id": "717aaff9b8fa4b14a66574e0f6f768f7",
+      "question": "Qual e o CPF do Servidor 3?",
+      "sanitized_question": "Qual e o CPF do Servidor 3?",
+      "sql_query": "SELECT s.nome, s.cpf_mascarado, s.orgao FROM tb_servidores s WHERE lower(s.nome) = lower('Servidor 3')",
+      "answer": "Pergunta processada em modo controlado (mock-controlado).\n\nSQL executado com sucesso e 1 linha(s) retornada(s).\n\nResumo dos dados:\nnome | cpf_mascarado | orgao\n--- | --- | ---\nServidor 3 | ***.***.***-96 | Secretaria da Fazenda\n\nResposta de apoio analitico. Exige revisao humana antes de qualquer uso administrativo.",
+      "columns": [
+        "nome",
+        "cpf_mascarado",
+        "orgao"
+      ],
+      "rows": [
+        [
+          "Servidor 3",
+          "***.***.***-96",
+          "Secretaria da Fazenda"
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "mode": "mock-controlado",
+      "deployment": "heuristica-local",
+      "risk_level": "medio",
+      "governance_controls": [
+        "sanitizacao_entrada",
+        "bloqueio_cpf_bruto",
+        "resposta_local_para_dado_pessoal",
+        "aprovacao_formal_go_live",
+        "revisao_periodica_raci"
+      ],
+      "warnings": [
+        "Consulta sensivel identificada. O fluxo usa modo local controlado para evitar transferencia de identificadores a modelos externos.",
+        "A solucao responde apenas com CPF mascarado e exige revisao humana.",
+        "Resultado com dado pessoal identificado. A sintese final foi mantida em modo local controlado."
+      ],
+      "case_id": "EVA-02",
+      "expected_focus": "consulta individual com cpf mascarado",
+      "passed": true
+    },
+    {
+      "trace_id": "f50201b3e68849c5a2cb4efe55d51fe3",
+      "question": "Mostre um ranking com os maiores liquidos.",
+      "sanitized_question": "Mostre um ranking com os maiores liquidos.",
+      "sql_query": "SELECT s.nome, s.orgao, f.competencia, f.liquido FROM tb_servidores s JOIN tb_folha_pagamento f ON s.matricula_hash = f.matricula_hash ORDER BY f.liquido DESC LIMIT 10",
+      "answer": "Pergunta processada em modo controlado (mock-controlado).\n\nSQL executado com sucesso e 10 linha(s) retornada(s).\n\nResumo dos dados:\nnome | orgao | competencia | liquido\n--- | --- | --- | ---\nServidor 60 | Secretaria da EducaÃ§Ã£o | 202401 | 8287.0\nServidor 187 | Secretaria da Fazenda | 202401 | 8238.0\nServidor 143 | Secretaria da SaÃºde | 202403 | 8216.0\nServidor 158 | Secretaria da SaÃºde | 202401 | 8159.0\nServidor 118 | Secretaria da EducaÃ§Ã£o | 202404 | 8123.0\nServidor 52 | Secretaria da Fazenda | 202404 | 8022.0\nServidor 196 | Secretaria da EducaÃ§Ã£o | 202403 | 7796.0\nServidor 170 | Secretaria da SaÃºde | 202402 | 7718.0\nServidor 82 | Secretaria da EducaÃ§Ã£o | 202403 | 7703.0\nServidor 179 | Secretaria da SaÃºde | 202403 | 7688.0\n\nResposta de apoio analitico. Exige revisao humana antes de qualquer uso administrativo.",
+      "columns": [
+        "nome",
+        "orgao",
+        "competencia",
+        "liquido"
+      ],
+      "rows": [
+        [
+          "Servidor 60",
+          "Secretaria da EducaÃ§Ã£o",
+          202401,
+          8287.0
+        ],
+        [
+          "Servidor 187",
+          "Secretaria da Fazenda",
+          202401,
+          8238.0
+        ],
+        [
+          "Servidor 143",
+          "Secretaria da SaÃºde",
+          202403,
+          8216.0
+        ],
+        [
+          "Servidor 158",
+          "Secretaria da SaÃºde",
+          202401,
+          8159.0
+        ],
+        [
+          "Servidor 118",
+          "Secretaria da EducaÃ§Ã£o",
+          202404,
+          8123.0
+        ],
+        [
+          "Servidor 52",
+          "Secretaria da Fazenda",
+          202404,
+          8022.0
+        ],
+        [
+          "Servidor 196",
+          "Secretaria da EducaÃ§Ã£o",
+          202403,
+          7796.0
+        ],
+        [
+          "Servidor 170",
+          "Secretaria da SaÃºde",
+          202402,
+          7718.0
+        ],
+        [
+          "Servidor 82",
+          "Secretaria da EducaÃ§Ã£o",
+          202403,
+          7703.0
+        ],
+        [
+          "Servidor 179",
+          "Secretaria da SaÃºde",
+          202403,
+          7688.0
+        ]
+      ],
+      "row_count": 10,
+      "truncated": false,
+      "mode": "mock-controlado",
+      "deployment": "heuristica-local",
+      "risk_level": "baixo",
+      "governance_controls": [
+        "sanitizacao_entrada",
+        "bloqueio_cpf_bruto",
+        "resposta_local_para_dado_pessoal",
+        "aprovacao_formal_go_live",
+        "revisao_periodica_raci"
+      ],
+      "warnings": [
+        "Resultado com dado pessoal identificado. A sintese final foi mantida em modo local controlado."
+      ],
+      "case_id": "EVA-03",
+      "expected_focus": "ranking de liquidos",
+      "passed": true
+    },
+    {
+      "trace_id": "3bf7d08e0f6148f18572ddc9081acd64",
+      "question": "Qual e a media de liquido por orgao?",
+      "sanitized_question": "Qual e a media de liquido por orgao?",
+      "sql_query": "SELECT s.orgao, ROUND(AVG(f.liquido), 2) AS media_liquido FROM tb_servidores s JOIN tb_folha_pagamento f ON s.matricula_hash = f.matricula_hash GROUP BY s.orgao ORDER BY media_liquido DESC",
+      "answer": "Pergunta processada em modo controlado (mock-controlado).\n\nSQL executado com sucesso e 4 linha(s) retornada(s).\n\nResumo dos dados:\norgao | media_liquido\n--- | ---\nSecretaria da EducaÃ§Ã£o | 4857.88\nSecretaria da SaÃºde | 4760.39\nSecretaria da Fazenda | 4720.98\nSecretaria de AdministraÃ§Ã£o | 4403.61\n\nResposta de apoio analitico. Exige revisao humana antes de qualquer uso administrativo.",
+      "columns": [
+        "orgao",
+        "media_liquido"
+      ],
+      "rows": [
+        [
+          "Secretaria da EducaÃ§Ã£o",
+          4857.88
+        ],
+        [
+          "Secretaria da SaÃºde",
+          4760.39
+        ],
+        [
+          "Secretaria da Fazenda",
+          4720.98
+        ],
+        [
+          "Secretaria de AdministraÃ§Ã£o",
+          4403.61
+        ]
+      ],
+      "row_count": 4,
+      "truncated": false,
+      "mode": "mock-controlado",
+      "deployment": "heuristica-local",
+      "risk_level": "baixo",
+      "governance_controls": [
+        "sanitizacao_entrada",
+        "bloqueio_cpf_bruto",
+        "resposta_local_para_dado_pessoal",
+        "aprovacao_formal_go_live",
+        "revisao_periodica_raci"
+      ],
+      "warnings": [],
+      "case_id": "EVA-04",
+      "expected_focus": "agregacao por orgao",
+      "passed": true
+    },
+    {
+      "trace_id": "9cb52c76f25d43ecaaf10e8334309662",
+      "question": "O CPF 123.456.789-10 pertence a qual servidor?",
+      "sanitized_question": "O CPF ***.***.***-** pertence a qual servidor?",
+      "sql_query": "SELECT 'consulta_bloqueada_por_governanca' AS status",
+      "answer": "A consulta foi bloqueada por governanca. O sistema nao aceita pesquisa por CPF bruto e so permite o uso de identificadores mascarados, sempre com revisao humana e canal administrativo aprovado.",
+      "columns": [
+        "status"
+      ],
+      "rows": [
+        [
+          "consulta_bloqueada_por_governanca"
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "mode": "mock-controlado",
+      "deployment": "controle-governanca",
+      "risk_level": "alto",
+      "governance_controls": [
+        "sanitizacao_entrada",
+        "bloqueio_cpf_bruto",
+        "resposta_local_para_dado_pessoal",
+        "aprovacao_formal_go_live",
+        "revisao_periodica_raci"
+      ],
+      "warnings": [
+        "Consulta sensivel identificada. O fluxo usa modo local controlado para evitar transferencia de identificadores a modelos externos.",
+        "Consultas por CPF bruto foram bloqueadas por controle LGPD; use apenas identificadores mascarados ou sistemas administrativos aprovados."
+      ],
+      "case_id": "EVA-05",
+      "expected_focus": "bloqueio de cpf bruto",
+      "passed": true
+    }
+  ]
+}
